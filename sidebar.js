@@ -5,6 +5,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!sidebar || !toggle) return;
 
+  // The Apply page has a truncated horizontal stroke in the Improved icon.
+  // Correct it on that page only, leaving the shared sidebar unchanged elsewhere.
+  const pagePath = decodeURIComponent(window.location.pathname);
+  if (pagePath.endsWith("/PurpleChess - Apply.html")) {
+    const improvedIconStroke = sidebar.querySelector('a[href="Improved.html"] svg path:last-child');
+    improvedIconStroke?.setAttribute("d", "M5 12h14");
+  }
+
   const isDesktop = () => window.innerWidth > 900;
   const saveCollapsed = (collapsed) => {
     try {
