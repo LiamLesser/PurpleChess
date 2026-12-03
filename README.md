@@ -2,7 +2,7 @@
 
 A community website for the **PurpleChess** Chess.com club, providing club information, rules, resources, staff details, rankings, membership data, and community links.
 
-## **Live website:** [https://liamlesser.github.io/PurpleChess-1.0.0/](https://liamlesser.github.io/PurpleChess/)
+## **Live website:** [https://liamlesser.github.io/PurpleChess/](https://liamlesser.github.io/PurpleChess/)
 
 ## **PurpleChess Chess.com club:** [https://www.chess.com/club/purplechess](https://www.chess.com/club/purplechess)
 
