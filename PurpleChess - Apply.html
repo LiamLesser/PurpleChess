@@ -37,7 +37,7 @@
 
     .apply-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2rem;
       margin-bottom: 3rem;
     }
@@ -111,15 +111,19 @@
       box-shadow: 0 0 12px rgba(33, 216, 49, 0.45);
     }
 
-    /* Discord moderator card - Purple theme */
+    /* Discord moderator card - Blue theme */
+    .apply-card-mod {
+      grid-column: 1 / -1;
+    }
+
     .apply-card-mod .apply-card-icon {
-      background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(167, 139, 250, 0.1));
-      border: 1px solid rgba(167, 139, 250, 0.3);
+      background: linear-gradient(135deg, rgba(0, 162, 253, 0.2), rgba(0, 162, 253, 0.1));
+      border: 1px solid rgba(0, 162, 253, 0.3);
     }
 
     .apply-card-mod:hover {
-      border-color: rgba(167, 139, 250, 0.5);
-      box-shadow: 0 12px 40px rgba(167, 139, 250, 0.15);
+      border-color: rgba(0, 162, 253, 0.5);
+      box-shadow: 0 12px 40px rgba(0, 162, 253, 0.15);
     }
 
     .apply-card-mod .apply-btn {
@@ -210,10 +214,19 @@
       margin-bottom: 1rem;
     }
 
+    .apply-card-mod .media-perks {
+      background: rgba(0, 162, 253, 0.05);
+      border-color: rgba(0, 162, 253, 0.2);
+    }
+
     .media-perks h4 {
       color: #ec4899;
       margin: 0 0 0.5rem 0;
       font-size: 0.9rem;
+    }
+
+    .apply-card-mod .media-perks h4 {
+      color: #00a2fd;
     }
 
     .media-perks ul {
