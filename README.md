@@ -1,8 +1,8 @@
-# PurpleChess 1.0.0
+# PurpleChess Website
 
 A community website for the **PurpleChess** Chess.com club, providing club information, rules, resources, staff details, rankings, membership data, and community links.
 
-## **Live website:** [https://liamlesser.github.io/PurpleChess-1.0.0/](https://liamlesser.github.io/PurpleChess-1.0.0/)
+## **Live website:** [https://liamlesser.github.io/PurpleChess-1.0.0/](https://liamlesser.github.io/PurpleChess/)
 
 ## **PurpleChess Chess.com club:** [https://www.chess.com/club/purplechess](https://www.chess.com/club/purplechess)
 
@@ -10,7 +10,7 @@ A community website for the **PurpleChess** Chess.com club, providing club infor
 
 ## Overview
 
-PurpleChess 1.0.0 is a responsive, browser-based website hosted with GitHub Pages. It presents the PurpleChess community and integrates live information from the public Chess.com API.
+PurpleChess is a responsive, browser-based website hosted with GitHub Pages. It presents the PurpleChess community and integrates live information from the public Chess.com API.
 
 The repository is primarily made with HTML and CSS, with JavaScript used for live statistics, the responsive sidebar, leaderboard calculations, and page interactions.
 
@@ -98,7 +98,7 @@ No backend server or build process is required.
 ## Project Structure
 
 ```text
-PurpleChess-1.0.0/
+PurpleChess/
 ├── index.html
 ├── Improved.html
 ├── improved.js
@@ -137,8 +137,8 @@ Because this is a static website, it can be opened directly in a browser.
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/LiamLesser/PurpleChess-2.0.0.git
-cd PurpleChess-2.0.0
+git clone https://github.com/LiamLesser/PurpleChess.git
+cd PurpleChess
 ```
 
 2. Start a local server:
@@ -175,10 +175,10 @@ When changing a page:
 
 ## Community Links
 
-- **Website:** [PurpleChess Website](https://liamlesser.github.io/PurpleChess-1.0.0/)
+- **Website:** [PurpleChess Website](https://liamlesser.github.io/PurpleChess/)
 - **Chess.com:** [PurpleChess Club](https://www.chess.com/club/purplechess)
 - **Discord:** [discord.gg/purplechess](https://discord.gg/purplechess)
-- **Repository:** [PurpleChess-1.0.0 on GitHub](https://github.com/LiamLesser/PurpleChess-1.0.0)
+- **Repository:** [PurpleChess on GitHub](https://github.com/LiamLesser/PurpleChess)
 
 ## License
 
