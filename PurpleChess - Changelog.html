@@ -162,9 +162,66 @@
       font-size: 0.85rem;
     }
 
+    .bug-report-action {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 1000;
+    }
+
+    .bug-report-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 1rem;
+      color: var(--text-primary);
+      background: rgba(124, 58, 237, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      animation: bug-report-halo 3.2s ease-in-out infinite;
+    }
+
+    @keyframes bug-report-halo {
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.45), 0 0 12px rgba(124, 58, 237, 0.25);
+      }
+
+      50% {
+        box-shadow: 0 0 12px 4px rgba(167, 139, 250, 0.5), 0 0 24px rgba(124, 58, 237, 0.55);
+      }
+    }
+
+    .bug-report-link:hover,
+    .bug-report-link:focus-visible {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .bug-report-link img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
     @media (max-width: 768px) {
       .changelog-title {
         font-size: 2rem;
+      }
+
+      .bug-report-link {
+        padding: 0.55rem 0.8rem;
+        font-size: 0.9rem;
+      }
+
+      .bug-report-action {
+        top: 0.75rem;
+        right: 0.75rem;
       }
 
       .changelog-timeline {
@@ -179,6 +236,13 @@
 
       .changelog-entry {
         padding: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bug-report-link {
+        animation: none;
+        transition: none;
       }
     }
   </style>
@@ -291,6 +355,13 @@
   </aside>
 
   <div class="changelog-container has-sidebar">
+    <div class="bug-report-action">
+      <a class="bug-report-link" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAMAAGlTK0lUQU1JRDk1NDZDOERXOVFVSEdIMFMzSjZBQy4u" target="_blank" rel="noopener noreferrer" aria-label="Report a bug or problem with PurpleChess">
+        <img src="./PurpleChessLogo.png" alt="">
+        <span>Report a bug or problem</span>
+      </a>
+    </div>
+
     <div class="logo-section">
       <img src="./PurpleChessLogo.png" alt="PurpleChess Logo" class="v-logo">
       <img src="./PurpleChessWordmark.png" alt="PurpleChess wordmark" class="logo-text">
