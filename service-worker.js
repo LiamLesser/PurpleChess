@@ -1,7 +1,8 @@
-const CACHE_NAME = "purplechess-pwa-v2";
+const CACHE_NAME = "purplechess-pwa-v3";
 const APP_SHELL = [
   "./index.html",
   "./manifest.webmanifest",
+  "./apple-touch-icon.png",
   "./PurpleChessLogo.png",
   "./PurpleChessWordmark.png",
   "./pwa-icons/icon-192.png",
