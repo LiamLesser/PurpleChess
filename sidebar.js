@@ -1,3 +1,19 @@
+const manifestLink = document.createElement("link");
+manifestLink.rel = "manifest";
+manifestLink.href = new URL("./manifest.webmanifest", document.baseURI).href;
+document.head.append(manifestLink);
+
+const themeColor = document.createElement("meta");
+themeColor.name = "theme-color";
+themeColor.content = "#170022";
+document.head.append(themeColor);
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+    console.error("Could not register the PurpleChess service worker:", error);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const sidebar = document.getElementById("siteSidebar");
   const toggle = document.getElementById("sidebarToggle");
