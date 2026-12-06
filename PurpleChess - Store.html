@@ -1084,6 +1084,13 @@
       storeStatsPanel.hidden = expanded;
     });
 
+    document.addEventListener("click", event => {
+      if (!storeStatsPanel.hidden && !storeAccount.contains(event.target)) {
+        storeStatsPanel.hidden = true;
+        storePointsButton.setAttribute("aria-expanded", "false");
+      }
+    });
+
     document.getElementById("storeSignOut").addEventListener("click", () => {
       localStorage.removeItem(STORE_USERNAME_KEY);
       currentAccount = null;
