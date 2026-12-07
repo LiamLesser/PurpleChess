@@ -243,7 +243,7 @@
   </script>
 
     <div id="copyToast" class="copy-toast">
-    IP Copied! <span class="icon icon-check"></span>
+    Link Copied! <span class="icon icon-check"></span>
   </div>
 
     <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">
@@ -339,8 +339,8 @@
         </button>
       </div>
       <div class="ip-row">
-        <span><span class="ip-label">Discord:</span> Coming SOON</span>
-        <button class="copy-btn" onclick="copyIP('I said coming soon!', this)" aria-label="Copy Eaglercraft IP">
+        <span><span class="ip-label">Discord:</span> discord.gg/purplechess</span>
+        <button class="copy-btn" onclick="copyIP('https://discord.gg/purplechess', this)" aria-label="Copy Discord invite">
           <span class="icon icon-copy"></span>
         </button>
       </div>
@@ -640,4 +640,37 @@
 </script>
 <script type="module" src="./PurpleChess_files/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;3e245445052f45d0a3e6bdd95b5a5710&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
 
+</div>
+<script>
+async function copyIP(text, button) {
+  try {
+    await navigator.clipboard.writeText(text);
+
+    const toast = document.getElementById("copyToast");
+    if (toast) {
+      toast.classList.add("show");
+
+      clearTimeout(window.copyToastTimeout);
+      window.copyToastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2000);
+    }
+
+    const icon = button.querySelector(".icon");
+    if (icon) {
+      icon.classList.remove("icon-copy");
+      icon.classList.add("icon-check");
+
+      setTimeout(() => {
+        icon.classList.remove("icon-check");
+        icon.classList.add("icon-copy");
+      }, 2000);
+    }
+
+  } catch (error) {
+    console.error("Failed to copy link:", error);
+    alert("Could not copy link. Please try again.");
+  }
+}
+</script>
 </body></html>
