@@ -16,10 +16,29 @@
 
 
   <style>
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+    }
+
     .changelog-container {
       max-width: 900px;
       margin: 0 auto;
       padding: 2rem;
+      box-sizing: border-box;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .changelog-container > .logo-section,
+    .changelog-container > .changelog-title,
+    .changelog-container > .changelog-subtitle,
+    .changelog-container > footer {
+      flex: 0 0 auto;
     }
 
     .changelog-title {
@@ -35,12 +54,122 @@
     .changelog-subtitle {
       text-align: center;
       color: var(--text-secondary);
-      margin-bottom: 3rem;
+      margin-bottom: 1rem;
     }
 
     .changelog-timeline {
       position: relative;
       padding-left: 2rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .changelog-timeline:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .changelog-scroll {
+      --scroll-top-padding: 3.75rem;
+      --scroll-bottom-padding: 1rem;
+      --scroll-fade-size: 3rem;
+      flex: 1 1 0;
+      min-height: 0;
+      box-sizing: border-box;
+      padding-top: var(--scroll-top-padding);
+      padding-bottom: var(--scroll-bottom-padding);
+      padding-right: clamp(1.25rem, 4vw, 2.75rem);
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--scroll-fade-size), #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 var(--scroll-fade-size), #000 100%);
+    }
+
+    .changelog-scroll::after {
+      content: "";
+      display: block;
+      height: var(--scroll-end-padding, 0px);
+      pointer-events: none;
+    }
+
+    .changelog-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .changelog-scroll:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+
+    .changelog-scroll .changelog-entry {
+      margin-bottom: 0;
+    }
+
+    .changelog-container > footer {
+      margin-top: auto;
+    }
+
+    @media (max-height: 700px) {
+      .changelog-container .logo-section {
+        gap: 8px;
+        margin-bottom: 0.5rem;
+      }
+
+      .changelog-container .logo-section .v-logo {
+        width: 96px;
+        height: 96px;
+      }
+
+      .changelog-container .logo-section .logo-text {
+        width: min(220px, 72vw);
+        height: auto;
+      }
+
+      .changelog-container .changelog-subtitle {
+        margin-bottom: 1rem;
+      }
+
+    }
+
+    @media (max-height: 600px) {
+      .changelog-container.has-sidebar {
+        padding-top: 1.5rem;
+        padding-bottom: 0.5rem;
+      }
+
+      .changelog-container .logo-section {
+        gap: 4px;
+      }
+
+      .changelog-container .logo-section .v-logo {
+        width: 64px;
+        height: 64px;
+      }
+
+      .changelog-container .logo-section .logo-text {
+        width: min(150px, 65vw);
+      }
+
+      .changelog-container .changelog-subtitle {
+        margin-bottom: 0;
+      }
+
+      .changelog-scroll {
+        --scroll-top-padding: 1.25rem;
+        --scroll-bottom-padding: 0.5rem;
+        --scroll-fade-size: 0.5rem;
+      }
+
+      .changelog-scroll .changelog-entry {
+        padding: 0.5rem;
+      }
+
+      .changelog-scroll .changelog-content {
+        line-height: 1.4;
+      }
+
+      .changelog-container > footer {
+        display: none;
+      }
     }
 
     .changelog-timeline::before {
@@ -60,12 +189,18 @@
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 12px;
-      transition: all 0.3s ease;
+      transition: transform 0.3s ease, scale 0.14s linear, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .changelog-entry:hover {
       border-color: rgba(167, 139, 250, 0.4);
       transform: translateX(4px);
+    }
+
+    .changelog-entry.is-current {
+      z-index: 1;
+      border-color: rgba(167, 139, 250, 0.75);
+      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.24), 0 0 12px rgba(124, 58, 237, 0.38);
     }
 
     .changelog-entry::before {
@@ -225,7 +360,7 @@
       }
 
       .changelog-timeline {
-        padding-left: 1.5rem;
+        padding-left: 2rem;
       }
 
       .changelog-entry::before {
@@ -237,11 +372,16 @@
       .changelog-entry {
         padding: 1rem;
       }
+
     }
 
     @media (prefers-reduced-motion: reduce) {
       .bug-report-link {
         animation: none;
+        transition: none;
+      }
+
+      .changelog-entry {
         transition: none;
       }
     }
@@ -253,7 +393,6 @@
   <link rel="stylesheet" href="./PurpleChess - Changelog_files/loader-DEVDxV3X.css">
   <link rel="stylesheet" href="./PurpleChess - Changelog_files/collect-m-Nt8DPr.css">
 </head>
-
 <body>
   <div class="page-loader" id="pageLoader" role="status" aria-live="polite">
     <div class="loader-card">
@@ -373,6 +512,7 @@
     </h1>
     <p class="changelog-subtitle animate-slide-up delay-2">Latest updates, patches, and changes to PurpleChess</p>
 
+    <div class="changelog-scroll" role="region" aria-label="Changelog entries" tabindex="0">
          <div class="changelog-timeline">
             <div class="changelog-entry animate-float-in delay-3">
         <div class="changelog-date">January 1, 2027</div>
@@ -385,6 +525,8 @@
           <p>- All Admins and Coordinators have been demoted to standard members. Apply on the Apply page of the PurpleChess website.</p>
         </div>
       </div>
+
+    </div>
 
     <div class="changelog-timeline">
             <div class="changelog-entry animate-float-in delay-3">
@@ -403,6 +545,8 @@
 
     </div>
 
+    </div>
+
     <footer class="animate-fade-in delay-9">
       <p>United by Chess - Driven by Strategy</p>
       <p>© <span id="year">2026</span> PurpleChess</p>
@@ -414,6 +558,76 @@
     document.getElementById("year").textContent = year;
     const sidebarYear = document.getElementById("sidebarYear");
     if (sidebarYear) sidebarYear.textContent = year;
+  </script>
+  <script>
+    const changelogEntries = [...document.querySelectorAll(".changelog-entry")];
+    const changelogScroll = document.querySelector(".changelog-scroll");
+    if (changelogEntries.length && changelogScroll) {
+      const matchEntryHeights = () => {
+        changelogEntries.forEach((entry) => {
+          entry.style.minHeight = "";
+        });
+        const firstEntryHeight = changelogEntries[0].offsetHeight;
+        changelogEntries.forEach((entry) => {
+          entry.style.minHeight = `${firstEntryHeight}px`;
+        });
+      };
+
+      const updateScrollEndPadding = () => {
+        const styles = getComputedStyle(changelogScroll);
+        const verticalPadding = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
+        const endPadding = Math.max(
+          0,
+          changelogScroll.clientHeight - changelogEntries[0].offsetHeight - verticalPadding
+        );
+        changelogScroll.style.setProperty(
+          "--scroll-end-padding",
+          `${endPadding}px`
+        );
+      };
+
+      const updateCurrentEntry = () => {
+        const scrollBounds = changelogScroll.getBoundingClientRect();
+        const firstEntryHeight = changelogEntries[0].offsetHeight;
+        const paddingTop = parseFloat(getComputedStyle(changelogScroll).paddingTop);
+        const focusLine = scrollBounds.top + paddingTop + firstEntryHeight / 2;
+        const scaleRange = Math.max(1, scrollBounds.height * 0.65);
+        let currentEntry = null;
+        let closestDistance = Infinity;
+
+        for (const entry of changelogEntries) {
+          const bounds = entry.getBoundingClientRect();
+          const center = (bounds.top + bounds.bottom) / 2;
+          const distance = Math.abs(center - focusLine);
+          const scale = 1.05 - Math.min(distance / scaleRange, 1) * 0.1;
+          entry.style.scale = scale.toFixed(3);
+
+          if (
+            bounds.bottom > scrollBounds.top &&
+            bounds.top < scrollBounds.bottom &&
+            distance < closestDistance
+          ) {
+            currentEntry = entry;
+            closestDistance = distance;
+          }
+        }
+
+        changelogEntries.forEach((entry) => {
+          entry.classList.toggle("is-current", entry === currentEntry);
+        });
+      };
+
+      const refreshLayout = () => {
+        matchEntryHeights();
+        updateScrollEndPadding();
+        updateCurrentEntry();
+      };
+
+      refreshLayout();
+      if (document.fonts) document.fonts.ready.then(refreshLayout);
+      changelogScroll.addEventListener("scroll", updateCurrentEntry, { passive: true });
+      window.addEventListener("resize", refreshLayout);
+    }
   </script>
 <script type="module" src="./PurpleChess - Changelog_files/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;3e245445052f45d0a3e6bdd95b5a5710&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
 
