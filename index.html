@@ -7,8 +7,12 @@
   <link rel="icon" type="image/png" href="./PurpleChessLogo.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <script>
-    if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
-      document.documentElement.classList.add("pwa-standalone");
+    const isStandalonePwa =
+      window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const hasSameOriginReferrer =
+      document.referrer && new URL(document.referrer).origin === window.location.origin;
+    if (isStandalonePwa) {
+      document.documentElement.classList.add(hasSameOriginReferrer ? "pwa-skip-splash" : "pwa-standalone");
     }
   </script>
   
@@ -27,6 +31,10 @@
   <style>
     .faq-item:hover .faq-answer {
       padding-top: 0.75rem;
+    }
+
+    .pwa-skip-splash #pageLoader {
+      display: none;
     }
 
     .pwa-standalone .page-loader {
