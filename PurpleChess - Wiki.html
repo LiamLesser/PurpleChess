@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PurpleChess - Wiki</title>
   <link rel="icon" type="image/png" href="./PurpleChessLogo.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#170022">
+  <script>
+    window.purpleChessInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      window.purpleChessInstallPrompt = event;
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+        console.error("Could not register the PurpleChess service worker:", error);
+      });
+    }
+  </script>
   
   <!-- Vercel Web Analytics -->
   <script type="module" src="./analytics.js"></script>
@@ -17,6 +32,64 @@
     .wiki-sidebar-header:hover,
     .wiki-sidebar-header:focus {
       text-decoration: none;
+    }
+
+    .wiki-app-install-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-width: 0;
+      min-height: 42px;
+      padding: 0 0.9rem;
+      border: 1px solid #fc0ee9;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #cf00be, #ab009b);
+      box-shadow: 0 8px 24px rgba(252, 14, 233, 0.25);
+      color: #fff;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .wiki-app-install-icon {
+      display: block;
+      width: 1rem;
+      height: 1rem;
+      flex: 0 0 auto;
+    }
+
+    .wiki-app-install-button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(252, 14, 233, 0.4);
+    }
+
+    .wiki-app-install-button:focus-visible {
+      outline: 3px solid #c4b5fd;
+      outline-offset: 3px;
+    }
+
+    .wiki-app-install-button:disabled {
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    .wiki-app-install-status {
+      margin: 0.65rem 0 0;
+      color: var(--text-muted, #cbd5e1);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 400px) {
+      .wiki-app-install-button {
+        gap: 0.4rem;
+        min-height: 38px;
+        padding: 0 0.75rem;
+        font-size: 0.78rem;
+      }
     }
 
     .wiki-mobile-menu,
@@ -787,7 +860,13 @@
             <div class="wiki-info-icon"><span class="icon icon-server"></span></div>
             <div class="wiki-info-content">
               <h4>App Download:</h4>
-              <code>COMING SOON!</code>
+              <button class="wiki-app-install-button" id="installPwaButton" data-install-status="installPwaStatus" type="button" aria-label="Install PurpleChess">
+                <svg class="wiki-app-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 18v3h14v-3"></path>
+                </svg>
+                <span>Install Now</span>
+              </button>
+              <p class="wiki-app-install-status" id="installPwaStatus" role="status" aria-live="polite" hidden></p>
             </div>
           </div>
 
@@ -1972,7 +2051,14 @@
 
             <div class="wiki-faq-item">
               <h3><span class="icon icon-question"></span> Is there an app for PurpleChess?</h3>
-              <p>Not yet, but we are considering developing one in the future.</p>
+              <p>Yes! Download it here:</p>
+              <button class="wiki-app-install-button" id="faqInstallPwaButton" data-install-status="faqInstallPwaStatus" type="button" aria-label="Install PurpleChess">
+                <svg class="wiki-app-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 18v3h14v-3"></path>
+                </svg>
+                <span>Install Now</span>
+              </button>
+              <p class="wiki-app-install-status" id="faqInstallPwaStatus" role="status" aria-live="polite" hidden></p>
             </div>
 
             <div class="wiki-faq-item">
@@ -2352,6 +2438,80 @@
       window.matchMedia("(min-width: 901px)").addEventListener("change", (event) => {
         if (event.matches) closeMenu();
       });
+    })();
+  </script>
+  <script>
+    (() => {
+      const installButtons = [...document.querySelectorAll(".wiki-app-install-button")];
+      if (!installButtons.length) return;
+
+      const setStatus = (button, message) => {
+        const installStatus = document.getElementById(button.dataset.installStatus);
+        if (!installStatus) return;
+        installStatus.textContent = message;
+        installStatus.hidden = false;
+      };
+      const setButtonState = (button, label, disabled) => {
+        button.setAttribute("aria-label", label);
+        button.disabled = disabled;
+      };
+      const appIsInstalled =
+        window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+      window.addEventListener("appinstalled", () => {
+        for (const button of installButtons) {
+          setButtonState(button, "PurpleChess is installed", true);
+          setStatus(button, "PurpleChess is installed and ready to open from your apps.");
+        }
+        window.purpleChessInstallPrompt = null;
+      });
+
+      if (appIsInstalled) {
+        for (const button of installButtons) {
+          setButtonState(button, "PurpleChess is already installed", true);
+          setStatus(button, "PurpleChess is already installed on this device.");
+        }
+        return;
+      }
+
+      for (const installButton of installButtons) {
+        installButton.addEventListener("click", async () => {
+          const installPrompt = window.purpleChessInstallPrompt;
+          if (!installPrompt) {
+            const isAppleMobile =
+              /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+            setStatus(
+              installButton,
+              isAppleMobile
+                ? "In Safari, tap Share, then choose Add to Home Screen."
+                : "Open your browser menu and choose Install PurpleChess or Add to Home screen."
+            );
+            return;
+          }
+
+          setButtonState(installButton, "Opening the PurpleChess installation prompt", true);
+          try {
+            await installPrompt.prompt();
+            const choice = await installPrompt.userChoice;
+            window.purpleChessInstallPrompt = null;
+            if (choice.outcome === "accepted") {
+              for (const button of installButtons) {
+                setButtonState(button, "PurpleChess installation requested", true);
+                setStatus(button, "Installation accepted. PurpleChess will be available from your apps.");
+              }
+            } else {
+              setButtonState(installButton, "Install PurpleChess", false);
+              setStatus(installButton, "Installation was canceled. You can still install it from your browser menu.");
+            }
+          } catch (error) {
+            console.error("Could not open the PurpleChess installation prompt:", error);
+            window.purpleChessInstallPrompt = null;
+            setButtonState(installButton, "Install PurpleChess", false);
+            setStatus(installButton, "The install prompt could not be opened. Try installing PurpleChess from your browser menu.");
+          }
+        });
+      }
     })();
   </script>
 </body></html>
