@@ -2,6 +2,8 @@
 
 A community website for the **PurpleChess** Chess.com club, providing club information, rules, resources, staff details, rankings, membership data, and community links.
 
+## **Live website:** [https://liamlesser.github.io/PurpleChess/](https://liamlesser.github.io/PurpleChess/)
+
 ## **PurpleChess Chess.com club:** [https://www.chess.com/club/purplechess](https://www.chess.com/club/purplechess)
 
 ---
@@ -28,6 +30,7 @@ The repository is primarily made with HTML and CSS, with JavaScript used for liv
 - Remembered sidebar collapse state
 - Loading screen and copy-to-clipboard interactions
 - Live updates of Chess.com club data
+- Live Supabase forums, threads, and comments, including staff-restricted reports and appeals
 
 ## Main Pages
 
@@ -44,6 +47,7 @@ The repository is primarily made with HTML and CSS, with JavaScript used for liv
 | `PurpleChess - Changelog.html` | Website and community changes |
 | `PurpleChess Practice Stats.html` | Practice and ranking statistics |
 | `Improved.html` | Members who recorded the largest rapid-rating gains |
+| `forums.html` | Live community discussions, accounts, and comments |
 
 ## Live Chess.com Integration
 
@@ -89,6 +93,7 @@ API requests include timeouts and retry handling for temporary Chess.com errors.
 - Chart.js
 - Google Fonts
 - Chess.com public API
+- Supabase Auth, Database, and Realtime
 - GitHub Pages
 
 No backend server or build process is required.
@@ -100,6 +105,8 @@ PurpleChess/
 ├── index.html
 ├── Improved.html
 ├── improved.js
+├── forums.js
+├── supabase/forums.sql
 ├── sidebar.js
 ├── README.md
 ├── PurpleChessLogo.png
@@ -130,7 +137,7 @@ Each HTML page has a corresponding `_files` directory containing exported CSS, s
 
 ## Running Locally
 
-Because this is a static website, it can be opened directly in a browser.
+Because this is a static website, no Vercel backend is required. Serve it over HTTP rather than opening the HTML file with a `file://` URL; Supabase modules and authentication redirects need a web origin.
 
 1. Clone the repository:
 
@@ -151,7 +158,37 @@ python -m http.server 8000
 http://localhost:8000
 ```
 
-Using a local server is recommended because browser security restrictions can affect API requests and some locally loaded resources.
+The same static site can be hosted on GitHub Pages or another static host.
+
+## Forum Setup
+
+The forum page uses the Supabase project URL and publishable (or legacy anon) key in `forums.js`. These are browser-safe values; never put a Supabase `service_role` or secret key, or the database password, in website code.
+
+To enable forum creation, threads, and comments:
+
+1. In Supabase, open **SQL Editor**, run `supabase/forums.sql`, and confirm it completes successfully. It seeds the existing forum sections, migrates existing threads, and configures Row Level Security and Realtime. It is safe to rerun when applying this forum update.
+2. In **Authentication → URL Configuration**, set the Site URL to `https://liamlesser.github.io/PurpleChess/` and add these Redirect URLs:
+   - `https://liamlesser.github.io/PurpleChess/forums.html`
+   - `http://localhost:8000/forums.html`
+   - `http://localhost:8765/forums.html` (if using the port 8765 preview)
+3. Keep the Email provider enabled in **Authentication → Sign In / Providers**. If email confirmation is on, users must confirm their email before signing in.
+4. New forum accounts must enter a Chess.com username. Signup checks that it is a current PurpleChess club member and uses the Chess.com profile avatar on posts, comments, and the forum account panel. Existing users without a linked Chess.com profile must sign in and complete the profile-link form before posting.
+5. To make a user staff, have them create and confirm a forum account, then run this in the Supabase SQL Editor, replacing the email with their account email:
+
+   ```sql
+   insert into public.forum_staff (user_id)
+   select id from auth.users where email = 'staff@example.com'
+   on conflict (user_id) do nothing;
+   ```
+
+   The staff badge appears beside their name, and staff can delete forums, threads, and comments. The database enforces staff-only deletion regardless of the interface. To remove staff access, run:
+
+   ```sql
+   delete from public.forum_staff
+   where user_id = (select id from auth.users where email = 'staff@example.com');
+   ```
+
+6. Serve the site over HTTP locally (for example, `python -m http.server 8000`) or deploy it to GitHub Pages. Open a forum before creating a thread; open a thread to comment. Public forums are readable by everyone; only signed-in members with a verified PurpleChess Chess.com profile can create forums, threads, and comments. Bug-report and appeal threads are visible only to their author and authorized staff.
 
 ## Contributing
 

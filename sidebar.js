@@ -19,6 +19,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggle = document.getElementById("sidebarToggle");
   const overlay = document.getElementById("sidebarOverlay");
 
+  if (sidebar) {
+    const communityGroup = Array.from(sidebar.querySelectorAll(".sidebar-nav-group")).find((group) =>
+      group.querySelector(".sidebar-group-title")?.textContent.trim() === "Community"
+    );
+    if (communityGroup && !communityGroup.querySelector('a[href="forums.html"]')) {
+      const forumsLink = document.createElement("a");
+      forumsLink.href = "forums.html";
+      forumsLink.className = "sidebar-nav-link";
+      forumsLink.innerHTML = '<span class="icon icon-chat"></span><span>Forums</span>';
+      const discordLink = communityGroup.querySelector('a[href*="discord.gg"]');
+      if (discordLink) {
+        communityGroup.insertBefore(forumsLink, discordLink);
+      } else {
+        communityGroup.append(forumsLink);
+      }
+    }
+  }
+
   if (!sidebar || !toggle) return;
 
   // The Apply page has a truncated horizontal stroke in the Improved icon.
