@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<!-- saved from url=(0014)about:internet -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PurpleChess - Wiki</title>
+  <link rel="icon" type="image/png" href="./PurpleChessLogo.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#170022">
+  <script>
+    window.purpleChessInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      window.purpleChessInstallPrompt = event;
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+        console.error("Could not register the PurpleChess service worker:", error);
+      });
+    }
+  </script>
+  
+  <!-- Vercel Web Analytics -->
+  <script type="module" src="./analytics.js"></script>
+
+  <script defer src="./PurpleChess - Wiki_files/wiki-BCkvdNIC.js"></script>
+  <link rel="stylesheet" href="./PurpleChess - Wiki_files/loader-CQrtZOB-.css">
+  <link rel="stylesheet" href="./PurpleChess - Wiki_files/collect-m-Nt8DPr.css">
+  <style>
+    .wiki-sidebar-header,
+    .wiki-sidebar-header:hover,
+    .wiki-sidebar-header:focus {
+      text-decoration: none;
+    }
+
+    .wiki-app-install-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-width: 0;
+      min-height: 42px;
+      padding: 0 0.9rem;
+      border: 1px solid #fc0ee9;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #cf00be, #ab009b);
+      box-shadow: 0 8px 24px rgba(252, 14, 233, 0.25);
+      color: #fff;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .wiki-app-install-icon {
+      display: block;
+      width: 1rem;
+      height: 1rem;
+      flex: 0 0 auto;
+    }
+
+    .wiki-app-install-button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(252, 14, 233, 0.4);
+    }
+
+    .wiki-app-install-button:focus-visible {
+      outline: 3px solid #c4b5fd;
+      outline-offset: 3px;
+    }
+
+    .wiki-app-install-button:disabled {
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    .wiki-app-install-status {
+      margin: 0.65rem 0 0;
+      color: var(--text-muted, #cbd5e1);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 400px) {
+      .wiki-app-install-button {
+        gap: 0.4rem;
+        min-height: 38px;
+        padding: 0 0.75rem;
+        font-size: 0.78rem;
+      }
+    }
+
+    .wiki-mobile-menu,
+    .wiki-mobile-overlay {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow-x: hidden;
+      }
+
+      .wiki-layout {
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+        width: 100%;
+      }
+
+      .wiki-content {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        padding: 4.75rem 2rem 2rem;
+        overflow-wrap: anywhere;
+      }
+
+      .wiki-article,
+      .wiki-article-body,
+      .wiki-info-content,
+      .wiki-rule-content {
+        min-width: 0;
+      }
+
+      .wiki-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        left: 0;
+        width: min(18rem, calc(100vw - 3rem));
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        box-sizing: border-box;
+        z-index: 1001;
+        opacity: 1;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        animation: none;
+      }
+
+      .wiki-sidebar.open {
+        left: 0;
+        transform: translateX(0);
+      }
+
+      .wiki-mobile-menu {
+        position: fixed;
+        top: max(0.75rem, env(safe-area-inset-top));
+        left: max(0.75rem, env(safe-area-inset-left));
+        z-index: 1000;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        padding: 0.6rem 0.9rem;
+        border: 1px solid rgba(196, 181, 253, 0.28);
+        border-radius: 12px;
+        background: #140a24;
+        box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+        color: #e9d5ff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      .wiki-mobile-logo {
+        display: block;
+        width: 28px;
+        height: 28px;
+        object-fit: contain;
+      }
+
+      .wiki-mobile-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: block;
+        border: 0;
+        background: rgba(2, 6, 23, 0.68);
+      }
+
+      .wiki-mobile-overlay[hidden] {
+        display: none;
+      }
+
+      body.wiki-menu-open {
+        overflow: hidden;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wiki-content {
+        padding: 4.75rem 1rem 2rem;
+      }
+
+      .wiki-article-header h1 {
+        font-size: clamp(1.6rem, 7vw, 2rem);
+      }
+
+      .wiki-breadcrumb {
+        flex-wrap: wrap;
+      }
+
+      .wiki-card-grid,
+      .ranks-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .wiki-info-box,
+      .wiki-warning-box {
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 1rem;
+      }
+    }
+
+    .rank-artwork {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 5px 15px rgba(124, 58, 237, 0.3));
+      transition: transform 0.3s ease;
+    }
+
+    .rank-artwork .rank-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      filter: none;
+    }
+
+    .rank-logo-overlay {
+      position: absolute;
+      top: 49.5%;
+      left: 49.3%;
+      width: 60px;
+      height: 60px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .rank-card:hover .rank-artwork {
+      transform: scale(1.05);
+    }
+
+    .rank-card:hover .rank-artwork .rank-image {
+      transform: none;
+    }
+
+    .rank-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 2000;
+    }
+
+    .rank-modal.active {
+      display: flex;
+    }
+
+    .rank-modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.7);
+      backdrop-filter: blur(3px);
+    }
+
+    .rank-modal-content {
+      position: relative;
+      width: min(88vw, 760px);
+      max-height: 82vh;
+      overflow: auto;
+      background: #0f172a;
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      border-radius: 18px;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.55);
+      color: #e2e8f0;
+      padding: 1.5rem 1.5rem 1.25rem;
+    }
+
+    .rank-modal-close {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.75rem;
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      cursor: pointer;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .rank-modal-body {
+      color: #e2e8f0;
+    }
+
+    .rank-modal-body h2,
+    .rank-modal-body h3,
+    .rank-modal-body p,
+    .rank-modal-body li {
+      color: inherit;
+    }
+
+    .events-calendar-icon {
+      display: block;
+      width: 1em;
+      height: 1em;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .wiki-link[data-article="events"] {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .wiki-link[data-article="events"] .events-calendar-icon {
+      flex: 0 0 1em;
+    }
+
+    #events .club-events-intro,
+    #events .club-events-panel,
+    #events .club-events-feed,
+    #events .club-events-help {
+      border: 1px solid rgba(196, 181, 253, 0.16);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(30, 18, 54, 0.94), rgba(15, 10, 29, 0.94));
+      box-shadow: 0 18px 48px rgba(4, 2, 12, 0.22);
+    }
+
+    #events .club-events-intro {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      overflow: hidden;
+      margin: 0 0 1.5rem;
+      padding: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    #events .club-events-intro::after {
+      position: absolute;
+      top: -5rem;
+      right: -3rem;
+      width: 15rem;
+      height: 15rem;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.16);
+      content: "";
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    #events .club-events-intro-icon {
+      display: grid;
+      flex: 0 0 3.5rem;
+      width: 3.5rem;
+      height: 3.5rem;
+      place-items: center;
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      border-radius: 16px;
+      background: rgba(124, 58, 237, 0.2);
+      color: #ddd6fe;
+      font-size: 1.35rem;
+    }
+
+    #events .club-events-intro h2,
+    #events .club-events-panel h2,
+    #events .club-events-feed h2,
+    #events .club-events-help h2 {
+      margin: 0;
+    }
+
+    #events .club-events-intro p,
+    #events .club-events-help p {
+      margin: 0.4rem 0 0;
+      color: rgba(233, 213, 255, 0.74);
+    }
+
+    #events .club-events-eyebrow {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: #c4b5fd;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    #events .club-events-panel {
+      width: min(100%, 760px);
+      margin: 0 auto 1rem;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+    }
+
+    #events .club-events-panel-heading,
+    #events .club-calendar-toolbar,
+    #events .club-events-actions,
+    #events .club-events-feed-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    #events .club-events-panel-heading {
+      margin-bottom: 1.25rem;
+    }
+
+    #events .club-events-panel-heading p,
+    #events .club-events-feed-heading p {
+      margin: 0.3rem 0 0;
+      color: rgba(233, 213, 255, 0.62);
+      font-size: 0.88rem;
+    }
+
+    #events .club-calendar-toolbar {
+      margin-bottom: 1rem;
+    }
+
+    #events .club-calendar-toolbar h3 {
+      margin: 0;
+      color: #f3e8ff;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    #events .club-calendar-toolbar button,
+    #events .club-events-actions button,
+    #events .club-events-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 2.6rem;
+      border: 1px solid rgba(196, 181, 253, 0.26);
+      border-radius: 10px;
+      background: rgba(124, 58, 237, 0.15);
+      color: #f3e8ff;
+      cursor: pointer;
+      padding: 0.55rem 0.8rem;
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    #events .club-calendar-toolbar button:hover,
+    #events .club-events-actions button:hover:not(:disabled),
+    #events .club-events-cta:hover {
+      transform: translateY(-1px);
+      border-color: rgba(196, 181, 253, 0.6);
+      background: rgba(124, 58, 237, 0.3);
+    }
+
+    #events .club-events-actions button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    #events .club-calendar-weekdays,
+    #events .club-calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: clamp(0.25rem, 0.8vw, 0.55rem);
+    }
+
+    #events .club-calendar-weekdays {
+      margin-bottom: 0.45rem;
+      color: rgba(221, 214, 254, 0.64);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    #events .club-calendar-day {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      min-height: clamp(3.9rem, 8vw, 6.25rem);
+      flex-direction: column;
+      align-items: flex-start;
+      border: 1px solid rgba(196, 181, 253, 0.11);
+      border-radius: 11px;
+      background: rgba(5, 3, 14, 0.34);
+      color: #f3e8ff;
+      cursor: pointer;
+      padding: clamp(0.35rem, 1vw, 0.65rem);
+      text-align: left;
+      transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+    }
+
+    #events .club-calendar-day:hover {
+      transform: translateY(-1px);
+      border-color: rgba(196, 181, 253, 0.45);
+      background: rgba(91, 33, 182, 0.18);
+    }
+
+    #events .club-calendar-day.is-outside-month {
+      color: rgba(233, 213, 255, 0.36);
+    }
+
+    #events .club-calendar-day.is-today .club-calendar-date {
+      display: grid;
+      width: 1.65rem;
+      height: 1.65rem;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(167, 139, 250, 0.24);
+      color: #ddd6fe;
+    }
+
+    #events .club-calendar-day.is-selected {
+      border-color: #a78bfa;
+      background: linear-gradient(145deg, rgba(124, 58, 237, 0.33), rgba(91, 33, 182, 0.16));
+      box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.25), 0 0 18px rgba(124, 58, 237, 0.12);
+    }
+
+    #events .club-calendar-day.has-events:not(.is-selected) {
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+
+    #events .club-calendar-date {
+      font-size: 0.85rem;
+      font-weight: 650;
+    }
+
+    #events .club-calendar-event-count {
+      margin-top: auto;
+      color: #c4b5fd;
+      font-size: 0.67rem;
+      line-height: 1.25;
+    }
+
+    #events .club-calendar-legend {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0.85rem 0 0;
+      color: rgba(233, 213, 255, 0.62);
+      font-size: 0.78rem;
+    }
+
+    #events .club-calendar-legend::before {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: #a78bfa;
+      content: "";
+    }
+
+    #events .club-events-selected-day {
+      margin-top: 1.35rem;
+      border: 1px solid rgba(196, 181, 253, 0.13);
+      border-radius: 14px;
+      background: rgba(4, 2, 12, 0.27);
+      padding: 1rem;
+    }
+
+    #events .club-events-selected-heading {
+      margin: 0 0 0.75rem;
+      color: #f3e8ff;
+      font-size: 1rem;
+    }
+
+    #events .club-calendar-status,
+    #events .club-calendar-note {
+      color: rgba(233, 213, 255, 0.66);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    #events .club-calendar-status {
+      margin: 0;
+    }
+
+    #events .club-calendar-status[role="alert"] {
+      color: #fecaca;
+    }
+
+    #events .club-events-actions {
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    #events .club-calendar-note {
+      margin: 0.75rem 0 0;
+      font-size: 0.78rem;
+    }
+
+    #events .club-events-feed {
+      margin-top: 1rem;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+    }
+
+    #events .club-events-feed-heading {
+      margin-bottom: 0.75rem;
+    }
+
+    #events .club-events-feed-list,
+    #events .club-events-day-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    #events .club-event-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      border: 1px solid rgba(196, 181, 253, 0.12);
+      border-radius: 12px;
+      background: rgba(4, 2, 12, 0.3);
+      color: #f3e8ff;
+      cursor: pointer;
+      padding: 0.85rem 1rem;
+      text-align: left;
+      text-decoration: none;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+
+    #events .club-event-card:hover {
+      border-color: rgba(196, 181, 253, 0.42);
+      background: rgba(91, 33, 182, 0.17);
+    }
+
+    #events .club-event-card-main {
+      display: grid;
+      gap: 0.22rem;
+    }
+
+    #events .club-event-card-title {
+      font-weight: 650;
+    }
+
+    #events .club-event-card-meta {
+      color: rgba(233, 213, 255, 0.62);
+      font-size: 0.8rem;
+    }
+
+    #events .club-event-status {
+      flex: 0 0 auto;
+      border: 1px solid rgba(196, 181, 253, 0.2);
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.15);
+      color: #ddd6fe;
+      padding: 0.3rem 0.55rem;
+      font-size: 0.7rem;
+      font-weight: 650;
+    }
+
+    #events .club-events-empty {
+      margin: 0;
+      border: 1px dashed rgba(196, 181, 253, 0.2);
+      border-radius: 12px;
+      color: rgba(233, 213, 255, 0.7);
+      padding: 1rem;
+    }
+
+    #events .club-events-help {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-top: 1rem;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+    }
+
+    #events .club-events-cta {
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    }
+
+    #events .club-events-intro:focus-within,
+    #events button:focus-visible,
+    #events a:focus-visible {
+      outline: 2px solid #c4b5fd;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 650px) {
+      #events .club-events-panel-heading,
+      #events .club-events-help {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      #events .club-calendar-day {
+        min-height: 3.4rem;
+        border-radius: 8px;
+      }
+
+      #events .club-calendar-event-count {
+        font-size: 0.6rem;
+      }
+
+      #events .club-event-card {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 420px) {
+      #events .club-events-intro {
+        align-items: flex-start;
+      }
+
+      #events .club-events-intro-icon {
+        flex-basis: 2.8rem;
+        width: 2.8rem;
+        height: 2.8rem;
+        border-radius: 12px;
+      }
+
+      #events .club-calendar-weekdays,
+      #events .club-calendar-grid {
+        gap: 0.18rem;
+      }
+
+      #events .club-calendar-day {
+        min-height: 3rem;
+        padding: 0.28rem;
+      }
+
+      #events .club-calendar-date {
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite">
+    <div class="loader-card">
+      <div class="loader-content">
+        <img src="./PurpleChessLogo.png" alt="" class="loader-logo">
+        <div class="loader">
+          <span>Loading</span>
+          <div class="loader-words" aria-hidden="true">
+            <span class="loader-word">the page</span>
+            <span class="loader-word">the server</span>
+            <span class="loader-word">your game</span>
+            <span class="loader-word">the next move</span>
+            <span class="loader-word">the fun</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>window.addEventListener('load',function(){var l=document.getElementById('pageLoader');if(l){l.classList.add('hidden');setTimeout(function(){l.remove()},500)}});</script>
+
+  <button class="wiki-mobile-menu" id="wikiMobileMenu" type="button" aria-controls="wikiSidebar" aria-expanded="false">
+    <img src="./PurpleChessLogo.png" alt="" class="wiki-mobile-logo">
+    <span>PurpleWiki</span>
+  </button>
+  <button class="wiki-mobile-overlay" id="wikiMobileOverlay" type="button" aria-label="Close navigation" hidden></button>
+
+  <div class="wiki-layout">
+        <aside class="wiki-sidebar animate-slide-left delay-1" id="wikiSidebar">
+      <a href="index.html" class="wiki-sidebar-header">
+        <img src="./PurpleChessLogo.png" alt="PurpleChess logo" class="wiki-logo">
+        <h2>Purple Wiki</h2>
+      </a>
+
+            <div class="wiki-search">
+        <span class="icon icon-search"></span>
+        <input type="text" id="wikiSearch" placeholder="Search wiki..." data-search-target="wiki-content">
+      </div>
+
+            <nav class="wiki-nav" id="wikiNav" data-dynamic="categories">
+        <div class="wiki-category" data-category="getting-started">
+          <button class="wiki-category-header active">
+            <span class="icon icon-play"></span>
+            <span>Getting Started</span>
+            <span class="icon icon-chevron-down wiki-chevron"></span>
+          </button>
+          <ul class="wiki-category-items">
+            <li><a href="PurpleChess%20-%20Wiki.html#welcome" class="wiki-link active" data-article="welcome"><span class="icon icon-book"></span> Welcome</a></li>
+            <li><a href="PurpleChess%20-%20Wiki.html#how-to-join" class="wiki-link" data-article="how-to-join"><span class="icon icon-login"></span> How to Join</a></li>
+            <li><a href="PurpleChess%20-%20Wiki.html#server-features" class="wiki-link" data-article="server-features"><span class="icon icon-star"></span> PurpleChess Features</a></li>
+            <li><a href="PurpleChess%20-%20Wiki.html#rules" class="wiki-link" data-article="rules"><span class="icon icon-shield"></span> PurpleChess Rules</a></li>
+          </ul>
+        </div>
+
+        <div class="wiki-category" data-category="gameplay">
+          <button class="wiki-category-header">
+            <span class="icon icon-puzzle"></span>
+            <span>Gameplay</span>
+            <span class="icon icon-chevron-down wiki-chevron"></span>
+          </button>
+          <ul class="wiki-category-items">
+            <li><a href="PurpleChess%20-%20Wiki.html#economy" class="wiki-link" data-article="economy"><span class="icon icon-store"></span> Economy</a></li>
+            <li><a href="PurpleChess%20-%20Wiki.html#ranks" class="wiki-link" data-article="ranks"><span class="icon icon-star"></span> Ranks, PC &amp; Perks</a></li>
+            <li><a href="PurpleChess%20-%20Wiki.html#commands" class="wiki-link" data-article="commands"><span class="icon icon-chat"></span> Commands</a></li>
+          </ul>
+        </div>
+
+        <div class="wiki-category" data-category="features">
+          <button class="wiki-category-header">
+            <span class="icon icon-star"></span>
+            <span>Features</span>
+            <span class="icon icon-chevron-down wiki-chevron"></span>
+          </button>
+          <ul class="wiki-category-items">
+            <li><a href="PurpleChess%20-%20Wiki.html#events" class="wiki-link" data-article="events"><svg class="events-calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 9h18"></path></svg> Events</a></li>
+            <li><a href="PurpleChess%20-%20Wiki.html#minigames" class="wiki-link" data-article="minigames"><span class="icon icon-puzzle"></span> Tournament Styles</a></li>
+          </ul>
+        </div>
+
+        <div class="wiki-category" data-category="community">
+          <button class="wiki-category-header">
+            <span class="icon icon-users"></span>
+            <span>Community</span>
+            <span class="icon icon-chevron-down wiki-chevron"></span>
+          </button>
+          <ul class="wiki-category-items">
+            <li><a href="PurpleChess%20-%20Wiki.html#discord" class="wiki-link" data-article="discord"><span class="icon icon-chat"></span> Teams Chat</a></li>
+            <li><a href="PurpleChess%20-%20Wiki.html#faq" class="wiki-link" data-article="faq"><span class="icon icon-question"></span> FAQ</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+        <main class="wiki-content" id="wikiContent" data-dynamic="articles">
+            <article class="wiki-article active animate-slide-up delay-2" id="welcome" data-article-id="welcome">
+        <header class="wiki-article-header">
+          <div class="wiki-breadcrumb">
+            <span>Getting Started</span>
+            <span class="icon icon-chevron-right"></span>
+            <span>Welcome</span>
+          </div>
+          <h1>Welcome to PurpleChess</h1>
+          <div class="wiki-article-meta">
+            <span><span class="icon icon-clock"></span> Last updated: <time data-field="updated">January 2027</time></span>
+          </div>
+        </header>
+
+        <div class="wiki-article-body" data-field="content">
+          <p class="wiki-lead">Welcome to the official PurpleChess Wiki! This is your comprehensive guide to everything on our club server.</p>
+
+          <h2 id="about">About PurpleChess</h2>
+          <p>PurpleChess is a community-driven Chess.com Club offering a unique gameplay experience with PurpleCoins, an active community, and dedicated staff.</p>
+
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-server"></span></div>
+            <div class="wiki-info-content">
+              <h4>App Download:</h4>
+              <button class="wiki-app-install-button" id="installPwaButton" data-install-status="installPwaStatus" type="button" aria-label="Install PurpleChess">
+                <svg class="wiki-app-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 18v3h14v-3"></path>
+                </svg>
+                <span>Install Now</span>
+              </button>
+              <p class="wiki-app-install-status" id="installPwaStatus" role="status" aria-live="polite" hidden></p>
+            </div>
+          </div>
+
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-globe"></span></div>
+            <div class="wiki-info-content">
+              <h4>Chess.com</h4>
+              <code>https://www.chess.com/club/purplechess</code>
+            </div>
+          </div>
+
+          <h2 id="quick-links">Quick Links</h2>
+          <div class="wiki-card-grid">
+            <a href="PurpleChess%20-%20Wiki.html#how-to-join" class="wiki-quick-card" data-navigate="how-to-join">
+              <span class="icon icon-login"></span>
+              <span>How to Join</span>
+            </a>
+            <a href="PurpleChess%20-%20Wiki.html#server-features" class="wiki-quick-card" data-navigate="server-features">
+              <span class="icon icon-star"></span>
+              <span>PurpleChess Features</span>
+            </a>
+            <a href="PurpleChess%20-%20Wiki.html#rules" class="wiki-quick-card" data-navigate="rules">
+              <span class="icon icon-document"></span>
+              <span>PurpleChess Rules</span>
+            </a>
+            <a href="PurpleChess%20-%20Wiki.html#faq" class="wiki-quick-card" data-navigate="faq">
+              <span class="icon icon-question"></span>
+              <span>FAQ</span>
+            </a>
+          </div>
+
+          <h2 id="whats-new">What's New</h2>
+          <div class="wiki-changelog" data-field="changelog">
+            <div class="wiki-changelog-item">
+              <span class="wiki-changelog-date">Jan 2027</span>
+              <span class="wiki-changelog-text">Wiki launched!</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+            <article class="wiki-article" id="how-to-join" data-article-id="how-to-join">
+        <header class="wiki-article-header">
+          <div class="wiki-breadcrumb">
+            <span>Getting Started</span>
+            <span class="icon icon-chevron-right"></span>
+            <span>How to Join</span>
+          </div>
+          <h1>How to Join</h1>
+          <div class="wiki-article-meta">
+            <span><span class="icon icon-clock"></span> Last updated: <time data-field="updated">January 2027</time></span>
+          </div>
+        </header>
+
+        <div class="wiki-article-body" data-field="content">
+          <p class="wiki-lead">Follow these simple steps to join PurpleChess and start your adventure!</p>
+
+          <h2>PurpleChess App: With the Alpha 2.5 Release</h2>
+          <ol class="wiki-steps">
+            <li>
+              <span class="wiki-step-number">1</span>
+              <div class="wiki-step-content">
+                <h4>Media Page:</h4>
+                <p>Visit the PurpleChess media page for the download link.</p>
+              </div>
+            </li>
+            <li>
+              <span class="wiki-step-number">2</span>
+              <div class="wiki-step-content">
+                <h4>Download the App</h4>
+                <p>Click the download link on the media page to get the latest version.</p>
+              </div>
+            </li>
+            <li>
+              <span class="wiki-step-number">3</span>
+              <div class="wiki-step-content">
+                <h4>Allow Permissions</h4>
+                <p>Click Download and allow permissions. This may include but is not limited to notifications, and in future updates cammera.</p>
+                <code>Camera updates may include video calls and/or Discord integration.</code>
+              </div>
+            </li>
+            <li>
+              <span class="wiki-step-number">4</span>
+              <div class="wiki-step-content">
+                <h4>Update, Buy and Join!</h4>
+                <p>You can join the club, launching Chess.com from the link on the Play page. You can also redeem points and purchase items right from the app!</p>
+              </div>
+            </li>
+          </ol>
+
+          <h2>Purple Chess Website:</h2>
+          <ol class="wiki-steps">
+            <li>
+              <span class="wiki-step-number">1</span>
+              <div class="wiki-step-content">
+                <h4>Open the Play Page</h4>
+                <p>Go to the PurpleChess website and navigate to the Play page.</p>
+              </div>
+            </li>
+            <li>
+              <span class="wiki-step-number">2</span>
+              <div class="wiki-step-content">
+                <h4>Click the Launch Button</h4>
+                <p>From the Play page, click the launch button to open Chess.com.</p>
+              </div>
+            </li>
+            <li>
+              <span class="wiki-step-number">3</span>
+              <div class="wiki-step-content">
+                <h4>Create a Chess.com Account then join PurpleChess</h4>
+                <p>Click the "Create Account" button on the Chess.com website if no account exists and follow the instructions to create your account. Once created, you can join the PurpleChess server at:</p>
+                <code>https://www.chess.com/club/purplechess</code>
+              </div>
+            </li>
+            <li>
+              <span class="wiki-step-number">4</span>
+              <div class="wiki-step-content">
+                <h4>Play and Buy!</h4>
+                <p>Once you're in the game, you can play and purchase items from the Discord Server's bot with PurpleCoins!</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="wiki-warning-box">
+            <div class="wiki-warning-icon"><span class="icon icon-warning"></span></div>
+            <div class="wiki-warning-content">
+              <h4>Current Website Version</h4>
+              <p>Current website version is Alpha 2.0.0. Updates are released periodically.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+            <article class="wiki-article" id="server-features" data-article-id="server-features">
+        <header class="wiki-article-header">
+          <div class="wiki-breadcrumb">
+            <span>Getting Started</span>
+            <span class="icon icon-chevron-right"></span>
+            <span>Server Features</span>
+          </div>
+          <h1>Server Features</h1>
+          <div class="wiki-article-meta">
+            <span><span class="icon icon-clock"></span> Last updated: <time data-field="updated">January 2027</time></span>
+          </div>
+        </header>
+
+        <div class="wiki-article-body" data-field="content">
+          <p class="wiki-lead">PurpleChess offers a unique multiplayer experience with a variety of features designed to enhance your chess game such as custom content and an economy system.</p>
+
+          <h2>Fair Play Policy</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-shield"></span></div>
+            <div class="wiki-info-content">
+              <h4>Chess.com Fair Play Policy:</h4>
+              <p>PurpleChess fully supports the Chess.com Fair Play Policy and encourages all players to maintain a respectful and competitive environment.</p>
+            </div>
+          </div>
+
+          <h2>Club Roles</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-sparkles"></span></div>
+            <div class="wiki-info-content">
+              <h4>Club Roles and Growth:</h4>
+              <p>PurpleChess offers growth opportunities through Chess.com in Club roles and has application forms available.</p>
+            </div>
+          </div>
+
+          <h2>Economy and PurpleCoins</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-store"></span></div>
+            <div class="wiki-info-content">
+              <h4>Custom Economy System</h4>
+              <p>One of a kind economy system that allows players to earn and spend PurpleCoins for various club benefits.</p>
+            </div>
+          </div>
+
+          <h2>Frequent Tournaments</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-globe"></span></div>
+            <div class="wiki-info-content">
+              <h4>Frequent Arena Tournaments</h4>
+              <p>Join our regular arenatournaments to test your skills and compete against other players while earning PurpleCoins!</p>
+            </div>
+          </div>
+
+          <h2>Active Staff</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-users"></span></div>
+            <div class="wiki-info-content">
+              <h4>Community Support</h4>
+              <p>Our active staff ensures a smooth club experience with regular updates and events to keep things engaging!</p>
+            </div>
+          </div>
+
+          <h2>Quick Links</h2>
+          <div class="wiki-card-grid">
+            <a href="PurpleChess%20-%20Wiki.html#economy" class="wiki-quick-card" data-navigate="economy">
+              <span class="icon icon-store"></span>
+              <span>Economy</span>
+            </a>
+            <a href="PurpleChess%20-%20Wiki.html#custom-items" class="wiki-quick-card" data-navigate="custom-items">
+              <span class="icon icon-sparkles"></span>
+              <span>Custom Items</span>
+            </a>
+            <a href="PurpleChess%20-%20Wiki.html#events" class="wiki-quick-card" data-navigate="events">
+              <span class="icon icon-clock"></span>
+              <span>Events</span>
+            </a>
+            <a href="PurpleChess%20-%20Wiki.html#ranks" class="wiki-quick-card" data-navigate="ranks">
+              <span class="icon icon-star"></span>
+              <span>Ranks &amp; Perks</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+            <article class="wiki-article" id="rules" data-article-id="rules">
+        <header class="wiki-article-header">
+          <div class="wiki-breadcrumb">
+            <span>Getting Started</span>
+            <span class="icon icon-chevron-right"></span>
+            <span>PurpleChess Rules</span>
+          </div>
+          <h1>PurpleChess Club Rules</h1>
+          <div class="wiki-article-meta">
+            <span><span class="icon icon-clock"></span> Last updated: <time data-field="updated">January 2027</time></span>
+          </div>
+        </header>
+
+        <div class="wiki-article-body" data-field="content">
+          <p class="wiki-lead">Please read and follow these rules to ensure a great experience for everyone.</p>
+
+          <h2>PurpleChess Chess.com Rules</h2>
+          <div class="wiki-rules-list" data-field="rules">
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">1</span>
+              <div class="wiki-rule-content">
+                <h4>Spamming</h4>
+                <p>Sending 4+ repeated or similar messages results in a mute.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">2</span>
+              <div class="wiki-rule-content">
+                <h4>Racism &amp; Hate Speech</h4>
+                <p>Any racial remarks or hate speech lead to long mutes and eventual bans.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">3</span>
+              <div class="wiki-rule-content">
+                <h4>Hacking &amp; Cheating</h4>
+                <p>Illegal clients, hacked clients, bots, or unfair JavaScript is not allowed.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">4</span>
+              <div class="wiki-rule-content">
+                <h4>Cheating Encouragement</h4>
+                <p>Messages promoting cheating are strictly prohibited.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">5</span>
+              <div class="wiki-rule-content">
+                <h4>Foul Language</h4>
+                <p>Replacing letters with numbers or symbols to bypass filters is not allowed. Keep the standards high.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">6</span>
+              <div class="wiki-rule-content">
+                <h4>Threats</h4>
+                <p>Threatening to hack or otherwise inconvenience players is not allowed.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">7</span>
+              <div class="wiki-rule-content">
+                <h4>Chargebacks</h4>
+                <p>Any chargeback on store purchases results in a permanent ban.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">8</span>
+              <div class="wiki-rule-content">
+                <h4>Exploiting</h4>
+                <p>Abusing bugs or exploits results in a ban. Report issues to staff instead.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">9</span>
+              <div class="wiki-rule-content">
+                <h4>Game Throwing</h4>
+                <p>Creating Alts, or throwing games in any way is not allowed.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">10</span>
+              <div class="wiki-rule-content">
+                <h4>PurpleCoin False Spending</h4>
+                <p>Spending someone elses PurpleCoins results in an instant ban.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">11</span>
+              <div class="wiki-rule-content">
+                <h4>Board Exploits</h4>
+                <p>Board or TE exploits may result in immediate bans.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">12</span>
+              <div class="wiki-rule-content">
+                <h4>Impersonation</h4>
+                <p>Pretending to be another player or staff is not allowed.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">13</span>
+              <div class="wiki-rule-content">
+                <h4>Admin Bribery</h4>
+                <p>Attempting to influence or bribe staff members is not allowed.</p>
+              </div>
+            </div>
+          </div>
+
+          <h2>Teams Chat Rules</h2>
+          <div class="wiki-rules-list">
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">1</span>
+              <div class="wiki-rule-content">
+                <h4>Spamming</h4>
+                <p>Spamming results in warnings and eventual mutes.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">2</span>
+              <div class="wiki-rule-content">
+                <h4>Inappropriate Messages</h4>
+                <p>Severe inappropriate messages or slurs lead to warnings and mutes.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">3</span>
+              <div class="wiki-rule-content">
+                <h4>Advertising</h4>
+                <p>Advertising other clubs results in a ban.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">4</span>
+              <div class="wiki-rule-content">
+                <h4>Malicious URLs</h4>
+                <p>Posting harmful or inappropriate links leads to mutes or bans.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">5</span>
+              <div class="wiki-rule-content">
+                <h4>Hacking Threats</h4>
+                <p>Any such threats result in immediate bans.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">6</span>
+              <div class="wiki-rule-content">
+                <h4>Foul Language</h4>
+                <p>Use of inappropriate language results in warnings and then bans. Keep the standard high.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">7</span>
+              <div class="wiki-rule-content">
+                <h4>Inappropriate Content</h4>
+                <p>Inappropriate content or media results in permanent bans.</p>
+              </div>
+            </div>
+            <div class="wiki-rule">
+              <span class="wiki-rule-number">8</span>
+              <div class="wiki-rule-content">
+                <h4>Toxicity</h4>
+                <p>Excessive toxicity is not tolerated.</p>
+              </div>
+            </div>
+          </div>
+
+          <h2>Hacking Guidelines</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-info"></span></div>
+            <div class="wiki-info-content">
+              <h4>Definition</h4>
+              <p>Hacking is prohibited. It requires exploiting game mechanics, whether backend or frontend, and lacks of consent of personA(s) or Chess.com.</p>
+            </div>
+          </div>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-check-circle"></span></div>
+            <div class="wiki-info-content">
+              <h4>Not Considered Hacking</h4>
+              <p>Exploiting game mechanics in a way that does not violate the terms of service, such as Openings or Reviews.</p>
+            </div>
+          </div>
+          <div class="wiki-warning-box">
+            <div class="wiki-warning-icon"><span class="icon icon-video"></span></div>
+            <div class="wiki-warning-content">
+              <h4>Evidence Requirement</h4>
+              <p>Video recordings are required for all Hacking reports.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+            <article class="wiki-article" id="economy" data-article-id="economy">
+        <header class="wiki-article-header">
+          <div class="wiki-breadcrumb"><span>Gameplay</span><span class="icon icon-chevron-right"></span><span>Economy</span></div>
+          <h1>Economy System</h1>
+        </header>
+        <div class="wiki-article-body">
+                <p class="wiki-lead">PurpleCoin (PC) is PurpleChess’s community currency. Earn it, manage it, trade it, and spend it on club perks and profile features.</p>
+
+                <h2>How to Earn PurpleCoin</h2>
+                <div class="wiki-info-box">
+                  <div class="wiki-info-icon"><span class="icon icon-star"></span></div>
+                  <div class="wiki-info-content">
+                    <h4>Play Club Games and Tournaments</h4>
+                    <p>Earn PC by participating in club games and tournaments. Tournament games award more points, and PC multipliers can increase eligible rewards.</p>
+                  </div>
+                </div>
+
+                <h2>Manage Your Balance</h2>
+                <div class="wiki-card-grid">
+                  <div class="wiki-quick-card">
+                    <span class="icon icon-chat"></span>
+                    <span><strong>/pay</strong> and <strong>/give</strong> transfer PC to another member.</span>
+                  </div>
+                  <div class="wiki-quick-card">
+                    <span class="icon icon-store"></span>
+                    <span><strong>/loan</strong> and <strong>/bank</strong> manage credit and savings.</span>
+                  </div>
+                  <div class="wiki-quick-card">
+                    <span class="icon icon-gift"></span>
+                    <span><strong>/backpack</strong> shows inventory and <strong>/gift</strong> sends an item to another member.</span>
+                  </div>
+                </div>
+
+                <h2>Spend and Shop</h2>
+                <p>Use your PurpleCoin to purchase the items, multipliers, chat shoutouts, spotlights, and other perks listed in the Ranks, PC &amp; Perks article and the store. Before sending or spending PC, verify the recipient or purchase details.</p>
+                <div class="wiki-warning-box">
+                  <div class="wiki-warning-icon"><span class="icon icon-shield"></span></div>
+                  <div class="wiki-warning-content">
+                    <h4>Protect Your Balance</h4>
+                    <p>Do not share account access or attempt to spend another member’s PurpleCoin. Unauthorized spending may result in action under the club rules.</p>
+                  </div>
+                </div>
+
+                <h2>Administrator Economy Controls</h2>
+                <div class="wiki-info-box">
+                  <div class="wiki-info-icon"><span class="icon icon-shield"></span></div>
+                  <div class="wiki-info-content">
+                    <h4>Balance Adjustments</h4>
+                    <p>Administrators can use <strong>/add</strong>, <strong>/subtract</strong>, and <strong>/set</strong> to adjust member balances. These commands are restricted to authorized staff.</p>
+                  </div>
+                </div>
+        </div>
+      </article>
+
+      <article class="wiki-article" id="ranks" data-article-id="ranks">
+        <header class="wiki-article-header">
+          <div class="wiki-breadcrumb"><span>Gameplay</span><span class="icon icon-chevron-right"></span><span>PC Multipliers</span></div>
+          <h1>PC Multipliers</h1>
+        </header>
+        <div class="wiki-article-body">
+          <p class="wiki-lead">Discover all available perks of the PurpleCoin.</p>
+          
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-info"></span></div>
+            <div class="wiki-info-content">
+              <h4>Important</h4>
+              <p>Please allow email to send to redeem your rewards.</p>
+            </div>
+          </div>
+
+          <h2>Available PC Multipliers</h2>
+          <div class="ranks-grid">
+            <div class="rank-card" data-rank="nebula">
+              <div class="rank-artwork">
+                <img src="./PurpleChess - Wiki_files/point-multiplier-1-5.svg" alt="PurpleChess logo with 1.5x multiplier" class="rank-image">
+                <img src="./PurpleChessLogo.png" alt="" class="rank-logo-overlay">
+              </div>
+              <div class="rank-info">
+                <h3 class="rank-name">1.5x PurpleCoin Multiplier</h3>
+                <span class="rank-price">2000 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="nebula">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-ranks" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card" data-rank="nova">
+              <div class="rank-artwork">
+                <img src="./PurpleChess - Wiki_files/point-multiplier-2.svg" alt="PurpleChess logo with 2x multiplier" class="rank-image">
+                <img src="./PurpleChessLogo.png" alt="" class="rank-logo-overlay">
+              </div>
+              <div class="rank-info">
+                <h3 class="rank-name">2x PurpleCoin Multiplier</h3>
+                <span class="rank-price">2500 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="nova">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-ranks" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card" data-rank="astral">
+              <div class="rank-artwork">
+                <img src="./PurpleChess - Wiki_files/point-multiplier-2-5.svg" alt="PurpleChess logo with 2.5x multiplier" class="rank-image">
+                <img src="./PurpleChessLogo.png" alt="" class="rank-logo-overlay">
+              </div>
+              <div class="rank-info">
+                <h3 class="rank-name">2.5x PurpleCoin Multiplier</h3>
+                <span class="rank-price">3000 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="astral">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-ranks" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card" data-rank="stellar">
+              <div class="rank-artwork">
+                <img src="./PurpleChess - Wiki_files/point-multiplier-3.svg" alt="PurpleChess logo with 3x multiplier" class="rank-image">
+                <img src="./PurpleChessLogo.png" alt="" class="rank-logo-overlay">
+              </div>
+              <div class="rank-info">
+                <h3 class="rank-name">3x PurpleCoin Multiplier</h3>
+                <span class="rank-price">3500 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="stellar">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-ranks" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card" data-rank="voidborn">
+              <div class="rank-artwork">
+                <img src="./PurpleChess - Wiki_files/point-multiplier-3-5.svg" alt="PurpleChess logo with 3.5x multiplier" class="rank-image">
+                <img src="./PurpleChessLogo.png" alt="" class="rank-logo-overlay">
+              </div>
+              <div class="rank-info">
+                <h3 class="rank-name">3.5x PurpleCoin Multiplier</h3>
+                <span class="rank-price">4000 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="voidborn">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-ranks" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card" data-rank="custom">
+              <div class="rank-artwork">
+                <img src="./PurpleChess - Wiki_files/point-multiplier-4.svg" alt="PurpleChess logo with 4x multiplier" class="rank-image">
+                <img src="./PurpleChessLogo.png" alt="" class="rank-logo-overlay">
+              </div>
+              <div class="rank-info">
+                <h3 class="rank-name">4x PurpleCoin Multiplier</h3>
+                <span class="rank-price">4500 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="custom">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-ranks" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="rank-details" id="rank-details-nebula">
+            <h2>1.5x PurpleCoin Multiplier</h2>
+            <h3>Multiplier Details:</h3>
+            <ul class="rank-perks">
+              <li>Earn 1.5 times the PurpleCoins from eligible point rewards</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption email to Liam will include this multiplier request.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-nova">
+            <h2>2x PurpleCoin Multiplier</h2>
+            <h3>Multiplier Details:</h3>
+            <ul class="rank-perks">
+              <li>Earn 2 times the PurpleCoins from eligible point rewards</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption email to Liam will include this multiplier request.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-astral">
+            <h2>2.5x PurpleCoin Multiplier</h2>
+            <h3>Multiplier Details:</h3>
+            <ul class="rank-perks">
+              <li>Earn 2.5 times the PurpleCoins from eligible point rewards</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption email to Liam will include this multiplier request.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-stellar">
+            <h2>3x PurpleCoin Multiplier</h2>
+            <h3>Multiplier Details:</h3>
+            <ul class="rank-perks">
+              <li>Earn 3 times the PurpleCoins from eligible point rewards</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption email to Liam will include this multiplier request.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-voidborn">
+            <h2>3.5x PurpleCoin Multiplier</h2>
+            <h3>Multiplier Details:</h3>
+            <ul class="rank-perks">
+              <li>Earn 3.5 times the PurpleCoins from eligible point rewards</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption email to Liam will include this multiplier request.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-custom">
+            <h2>4x PurpleCoin Multiplier</h2>
+            <h3>Multiplier Details:</h3>
+            <ul class="rank-perks">
+              <li>Earn 4 times the PurpleCoins from eligible point rewards</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption email to Liam will include this multiplier request.</strong></p>
+          </div>
+
+                    <h2>Shoutouts</h2>
+          <p>Get a shoutout in the Club Chat and showcase your support!</p>
+          
+          <div class="ranks-grid crates-grid">
+            <div class="rank-card crate-card" data-crate="cosmetic-1x">
+              <img src="./PurpleChess - Wiki_files/shoutout-chat.svg" alt="Club Chat Shoutout" class="rank-image">
+              <div class="rank-info">
+                <h3 class="rank-name">Club Chat Shoutout</h3>
+                <span class="rank-price">200 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="cosmetic-1x">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-crates" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card crate-card" data-crate="cosmetic-3x">
+              <img src="./PurpleChess - Wiki_files/shoutout-chat-3x.svg" alt="3x Club Chat Shoutout" class="rank-image">
+              <div class="rank-info">
+                <h3 class="rank-name">3x Club Chat Shoutout</h3>
+                <span class="rank-price">500 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="cosmetic-3x">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-crates" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+              <span class="crate-badge">Save 100 PC!</span>
+            </div>
+          </div>
+
+                    <div class="rank-details" id="rank-details-cosmetic-1x">
+            <h2>Club Chat Shoutout</h2>
+            <h3>Contents:</h3>
+            <ul class="rank-perks">
+              <li>Get a shoutout in the Club Chat</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption request will be emailed to Liam for fulfillment.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-cosmetic-3x">
+            <h2>3x Club Chat Shoutout</h2>
+            <h3>Contents:</h3>
+            <ul class="rank-perks">
+              <li>Get three shoutouts in the Club Chat</li>
+            </ul>
+            <div class="wiki-info-box" style="margin-top: 1rem;">
+              <div class="wiki-info-icon"><span class="icon icon-gift"></span></div>
+              <div class="wiki-info-content">
+                <h4>Bundle Savings</h4>
+                <p>Save 100 PC by purchasing this instead of three singular shoutouts!</p>
+              </div>
+            </div>
+            <p class="rank-note"><strong>Your redemption request will be emailed to Liam for fulfillment.</strong></p>
+          </div>
+
+                    <h2>Club Spotlights</h2>
+          <p>Get your profile featured in a Purple Forum!</p>
+          
+          <div class="ranks-grid tags-grid">
+            <div class="rank-card tag-card" data-tag="gg">
+              <img src="./PurpleChess - Wiki_files/spotlight-rating-trend.svg" alt="Rating Trend Spotlight" class="rank-image tag-image">
+              <div class="rank-info">
+                <h3 class="rank-name">Rating Trend Spotlight</h3>
+                <span class="rank-price">350 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="tag-gg">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-tags" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card tag-card" data-tag="pvp">
+              <img src="./PurpleChess - Wiki_files/spotlight-status-rating.svg" alt="Status and Rating Trend Spotlight" class="rank-image tag-image">
+              <div class="rank-info">
+                <h3 class="rank-name">Status and Rating Trend Spotlight</h3>
+                <span class="rank-price">450 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="tag-pvp">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-tags" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card tag-card" data-tag="rich">
+              <img src="./PurpleChess - Wiki_files/spotlight-full-game.svg" alt="Full Game Featured" class="rank-image tag-image">
+              <div class="rank-info">
+                <h3 class="rank-name">Full Game Featured</h3>
+                <span class="rank-price">2067 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="tag-rich">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-tags" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card tag-card" data-tag="toxic">
+              <img src="./PurpleChess - Wiki_files/spotlight-member-status.svg" alt="Member Joining Spotlight and Status" class="rank-image tag-image">
+              <div class="rank-info">
+                <h3 class="rank-name">Member Joining Spotlight and Status</h3>
+                <span class="rank-price">1550 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="tag-toxic">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-tags" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card tag-card" data-tag="bmw">
+              <img src="./PurpleChess - Wiki_files/spotlight-game-history.svg" alt="Game History Spotlight" class="rank-image tag-image">
+              <div class="rank-info">
+                <h3 class="rank-name">Game History Spotlight</h3>
+                <span class="rank-price">850 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="tag-bmw">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-tags" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card tag-card" data-tag="audi">
+              <img src="./PurpleChess - Wiki_files/spotlight-club-idea.svg" alt="Club Idea Spotlight" class="rank-image tag-image">
+              <div class="rank-info">
+                <h3 class="rank-name">Club Idea Spotlight</h3>
+                <span class="rank-price">850 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="tag-audi">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-tags" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card tag-card" data-tag="wemmbu">
+              <img src="./PurpleChess - Wiki_files/spotlight-friend.svg" alt="Buy a Spotlight For a Friend" class="rank-image tag-image">
+              <div class="rank-info">
+                <h3 class="rank-name">Buy a Spotlight For a Friend</h3>
+                <span class="rank-price">850 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="tag-wemmbu">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-tags" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card tag-card" data-tag="flamefrags">
+              <img src="./PurpleChess - Wiki_files/spotlight-friend-3x.svg" alt="3x Buy a Spotlight For a Friend" class="rank-image tag-image">
+              <div class="rank-info">
+                <h3 class="rank-name">3x Buy a Spotlight For a Friend</h3>
+                <span class="rank-price">850 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="tag-flamefrags">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-tags" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card tag-card" data-tag="dream">
+              <img src="./PurpleChess - Wiki_files/spotlight-puzzle-battle.svg" alt="Puzzle-Battle Spotlight" class="rank-image tag-image">
+              <div class="rank-info">
+                <h3 class="rank-name">Puzzle-Battle Spotlight</h3>
+                <span class="rank-price">850 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="tag-dream">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-tags" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card tag-card" data-tag="food">
+              <img src="./PurpleChess - Wiki_files/spotlight-tournament.svg" alt="Tournament Host Spotlight" class="rank-image tag-image">
+              <div class="rank-info">
+                <h3 class="rank-name">Tournament Host Spotlight</h3>
+                <span class="rank-price">3570 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="tag-food">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-tags" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+
+            <div class="rank-card tag-card" data-tag="ftd">
+              <img src="./PurpleChess - Wiki_files/spotlight-tournament-cohost.svg" alt="Tournament Co-Host Spotlight" class="rank-image tag-image">
+              <div class="rank-info">
+                <h3 class="rank-name">Tournament Co-Host Spotlight</h3>
+                <span class="rank-price">2570 PC</span>
+              </div>
+              <div class="rank-buttons">
+                <button class="rank-more-btn" data-rank-details="tag-ftd">More info</button>
+                <a href="PurpleChess%20-%20Store.html#store-tags" class="rank-buy-btn" target="_self" rel="noopener">Buy Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="rank-details" id="rank-details-tag-gg">
+            <h2>Rating Trend Spotlight</h2>
+            <ul class="rank-perks">
+              <li>Get your profile featured in a Purple Forum.</li>
+              <li>Highlight your rating trend for others to see.</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption request will be emailed to Liam for fulfillment.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-tag-pvp">
+            <h2>Status and Rating Trend Spotlight</h2>
+            <ul class="rank-perks">
+              <li>Get your profile featured in a Purple Forum.</li>
+              <li>Showcase both your status and rating trend.</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption request will be emailed to Liam for fulfillment.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-tag-rich">
+            <h2>Full Game Featured</h2>
+            <ul class="rank-perks">
+              <li>Get your profile featured in a Purple Forum.</li>
+              <li>Showcase your full game progress and presence.</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption request will be emailed to Liam for fulfillment.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-tag-toxic">
+            <h2>Member Joining Spotlight and Status</h2>
+            <ul class="rank-perks">
+              <li>Get your profile featured in a Purple Forum.</li>
+              <li>Highlight your member joining status and profile.</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption request will be emailed to Liam for fulfillment.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-tag-bmw">
+            <h2>Game History Spotlight</h2>
+            <ul class="rank-perks">
+              <li>Get your profile featured in a Purple Forum.</li>
+              <li>Showcase your recent game history and activity.</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption request will be emailed to Liam for fulfillment.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-tag-audi">
+            <h2>Club Idea Spotlight</h2>
+            <ul class="rank-perks">
+              <li>Get your profile featured in a Purple Forum.</li>
+              <li>Give your club idea a bigger spotlight.</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption request will be emailed to Liam for fulfillment.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-tag-wemmbu">
+            <h2>Buy a Spotlight For a Friend</h2>
+            <ul class="rank-perks">
+              <li>Get your profile featured in a Purple Forum.</li>
+              <li>Gift a spotlight for a friend to receive attention.</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption request will be emailed to Liam for fulfillment.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-tag-flamefrags">
+            <h2>3x Buy a Spotlight For a Friend</h2>
+            <ul class="rank-perks">
+              <li>Get your profile featured in a Purple Forum.</li>
+              <li>Gift three spotlights for friends.</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption request will be emailed to Liam for fulfillment.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-tag-dream">
+            <h2>Puzzle-Battle Spotlight</h2>
+            <ul class="rank-perks">
+              <li>Get your profile featured in a Purple Forum.</li>
+              <li>Spotlight your Puzzle-Battle presence.</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption request will be emailed to Liam for fulfillment.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-tag-food">
+            <h2>Tournament Host Spotlight</h2>
+            <ul class="rank-perks">
+              <li>Get your profile featured in a Purple Forum.</li>
+              <li>Promote your tournament host spotlight to the community.</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption request will be emailed to Liam for fulfillment.</strong></p>
+          </div>
+
+          <div class="rank-details" id="rank-details-tag-ftd">
+            <h2>Tournament Co-Host Spotlight</h2>
+            <ul class="rank-perks">
+              <li>Get your profile featured in a Purple Forum.</li>
+              <li>Promote your tournament co-host spotlight to the community.</li>
+            </ul>
+            <p class="rank-note"><strong>Your redemption request will be emailed to Liam for fulfillment.</strong></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="wiki-article" id="commands" data-article-id="commands">
+        <header class="wiki-article-header">
+          <div class="wiki-breadcrumb"><span>Gameplay</span><span class="icon icon-chevron-right"></span><span>Commands</span></div>
+          <h1>Commands</h1>
+        </header>
+        <div class="wiki-article-body">
+          <p class="wiki-lead">Use slash commands in Discord to send GIFs, moderate members, format messages, manage direct messages, and interact with PurpleChess’s economy.</p>
+
+          <h2>GIF and Media</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-sparkles"></span></div>
+            <div class="wiki-info-content">
+              <h4><strong>/giphy</strong></h4>
+              <p>Search Giphy and share a GIF by keyword.</p>
+            </div>
+          </div>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-sparkles"></span></div>
+            <div class="wiki-info-content">
+              <h4><strong>/tenor</strong></h4>
+              <p>Search Tenor and share a GIF by keyword.</p>
+            </div>
+          </div>
+
+          <h2>Server Management</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-users"></span></div>
+            <div class="wiki-info-content">
+              <h4><strong>/nick</strong></h4>
+              <p>Change your nickname in the server. Requires the <strong>Change Nickname</strong> permission.</p>
+            </div>
+          </div>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-chat"></span></div>
+            <div class="wiki-info-content">
+              <h4><strong>/thread</strong></h4>
+              <p>Start a new thread in the channel. Requires the <strong>Create Public Thread</strong> permission.</p>
+            </div>
+          </div>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-shield"></span></div>
+            <div class="wiki-info-content">
+              <h4><strong>/kick</strong></h4>
+              <p>Kick a user from the server. Requires the <strong>Kick Members</strong> permission.</p>
+            </div>
+          </div>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-shield"></span></div>
+            <div class="wiki-info-content">
+              <h4><strong>/ban</strong></h4>
+              <p>Ban a user from the server. Requires the <strong>Ban Members</strong> permission.</p>
+            </div>
+          </div>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-clock"></span></div>
+            <div class="wiki-info-content">
+              <h4><strong>/timeout</strong></h4>
+              <p>Place a user on chat timeout. Requires the <strong>Timeout Members</strong> permission.</p>
+            </div>
+          </div>
+
+          <h2>Message Tools</h2>
+          <div class="wiki-rules-list">
+            <div class="wiki-rule"><span class="wiki-rule-number">1</span><div class="wiki-rule-content"><h4>/me</h4><p>Italicize the entire message.</p></div></div>
+            <div class="wiki-rule"><span class="wiki-rule-number">2</span><div class="wiki-rule-content"><h4>/msg</h4><p>Quickly send a direct message to a user.</p></div></div>
+            <div class="wiki-rule"><span class="wiki-rule-number">3</span><div class="wiki-rule-content"><h4>/shrug</h4><p>Append ¯_(ツ)_/¯ to the end of your message.</p></div></div>
+            <div class="wiki-rule"><span class="wiki-rule-number">4</span><div class="wiki-rule-content"><h4>/tableflip</h4><p>Append (╯°□°）╯︵ ┻━┻ to the end of your message.</p></div></div>
+            <div class="wiki-rule"><span class="wiki-rule-number">5</span><div class="wiki-rule-content"><h4>/unflip</h4><p>Append ┬─┬ ノ( ゜-゜ノ) to the end of your message.</p></div></div>
+            <div class="wiki-rule"><span class="wiki-rule-number">6</span><div class="wiki-rule-content"><h4>/spoiler</h4><p>Send a message as spoiler text.</p></div></div>
+            <div class="wiki-rule"><span class="wiki-rule-number">7</span><div class="wiki-rule-content"><h4>/tts</h4><p>Use text-to-speech to read the message. Requires the <strong>Send TTS Messages</strong> permission.</p></div></div>
+          </div>
+
+          <h2>Economy and Inventory</h2>
+          <div class="wiki-rules-list">
+            <div class="wiki-rule"><span class="wiki-rule-number">1</span><div class="wiki-rule-content"><h4>/pay and /give</h4><p>Transfer PurpleCoins between members.</p></div></div>
+            <div class="wiki-rule"><span class="wiki-rule-number">2</span><div class="wiki-rule-content"><h4>/add, /subtract, and /set</h4><p>Allow administrators to adjust member PurpleCoin balances.</p></div></div>
+            <div class="wiki-rule"><span class="wiki-rule-number">3</span><div class="wiki-rule-content"><h4>/loan and /bank</h4><p>Manage credit and savings.</p></div></div>
+            <div class="wiki-rule"><span class="wiki-rule-number">4</span><div class="wiki-rule-content"><h4>/backpack and /gift</h4><p>View your inventory and gift items to another member.</p></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="wiki-article" id="custom-items" data-article-id="custom-items">
+        <header class="wiki-article-header">
+          <div class="wiki-breadcrumb"><span>Features</span><span class="icon icon-chevron-right"></span><span>Custom Items</span></div>
+          <h1>Custom Items</h1>
+        </header>
+        <div class="wiki-article-body">
+          <p class="wiki-lead">Explore our unique custom items and how to obtain them.</p>
+          <p class="wiki-placeholder">This article is coming soon. Check back later!</p>
+        </div>
+      </article>
+
+      <article class="wiki-article" id="events" data-article-id="events">
+        <header class="wiki-article-header">
+          <div class="wiki-breadcrumb"><span>Features</span><span class="icon icon-chevron-right"></span><span>Events</span></div>
+          <h1>Events</h1>
+          <div class="wiki-article-meta">
+            <span><span class="icon icon-clock"></span> Syncs with Chess.com club matches when loaded</span>
+          </div>
+        </header>
+        <div class="wiki-article-body">
+          <section class="club-events-intro">
+            <span class="club-events-intro-icon" aria-hidden="true"><svg class="events-calendar-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 9h18"></path></svg></span>
+            <div>
+              <span class="club-events-eyebrow">PurpleChess · Chess.com</span>
+              <h2>Make your next move count.</h2>
+              <p>Browse club team matches, choose a date to see its schedule, and jump straight to any match listed by Chess.com.</p>
+            </div>
+          </section>
+
+          <section class="club-events-panel" aria-label="PurpleChess club match calendar">
+            <div class="club-events-panel-heading">
+              <div>
+                <span class="club-events-eyebrow">Live club schedule</span>
+                <h2>Match calendar</h2>
+                <p>Select any date to see its matches and start times.</p>
+              </div>
+              <span class="club-event-status" id="clubCalendarMonthCount">Loading matches</span>
+            </div>
+            <div class="club-calendar-toolbar">
+              <button type="button" id="clubCalendarPrevious" aria-label="Previous month">‹</button>
+              <h3 id="clubCalendarMonth" aria-live="polite"></h3>
+              <button type="button" id="clubCalendarNext" aria-label="Next month">›</button>
+            </div>
+            <div class="club-calendar-weekdays" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="club-calendar-grid" id="clubCalendarGrid" role="grid" aria-label="Club matches by date"></div>
+            <p class="club-calendar-legend">Purple marker means one or more matches are listed.</p>
+            <section class="club-events-selected-day" aria-live="polite" aria-labelledby="clubEventsSelectedHeading">
+              <h3 class="club-events-selected-heading" id="clubEventsSelectedHeading">Matches on this day</h3>
+              <div class="club-events-day-list" id="clubEventsDayList"></div>
+            </section>
+            <div class="club-events-actions">
+              <p class="club-calendar-status" id="clubCalendarStatus" role="status" aria-live="polite">Syncing match schedule from Chess.com…</p>
+              <button type="button" class="club-calendar-refresh" id="clubCalendarRefresh">Refresh matches</button>
+            </div>
+          </section>
+
+          <section class="club-events-feed" aria-labelledby="clubEventsFeedHeading">
+            <div class="club-events-feed-heading">
+              <div>
+                <span class="club-events-eyebrow">Everything Chess.com currently shares</span>
+                <h2 id="clubEventsFeedHeading">Available matches</h2>
+              </div>
+            </div>
+            <div class="club-events-feed-list" id="clubEventsFeed">
+              <p class="club-events-empty">Loading match list…</p>
+            </div>
+          </section>
+
+          <section class="club-events-help">
+            <div>
+              <span class="club-events-eyebrow">Ready to play?</span>
+              <h2>Join the PurpleChess club</h2>
+              <p>Open a match on Chess.com to check its details and join. For community events beyond Chess.com team matches, check our Discord.</p>
+            </div>
+            <a href="https://www.chess.com/club/purplechess" class="club-events-cta" target="_blank" rel="noopener">
+              View Chess.com club <span class="icon icon-arrow-right" aria-hidden="true"></span>
+            </a>
+          </section>
+          <p class="club-calendar-note">This calendar shows team matches available through Chess.com’s public club API; it cannot show Teams events or unlisted tournaments. Times use your local timezone. Chess.com may cache public API data for up to 12 hours.</p>
+        </div>
+      </article>
+
+      <article class="wiki-article" id="minigames" data-article-id="minigames">
+        <header class="wiki-article-header">
+          <div class="wiki-breadcrumb"><span>Features</span><span class="icon icon-chevron-right"></span><span>Tournament Styles</span></div>
+          <h1>Tournament Styles</h1>
+        </header>
+        <div class="wiki-article-body">
+          <p class="wiki-lead">PurpleChess tournaments use several formats from Chess.com. Each format changes how pairings work, how wins are scored, and how the final standings are decided.</p>
+
+          <h2>Arena</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-star"></span></div>
+            <div class="wiki-info-content">
+              <h4>Fast-Paced, Timed Competition</h4>
+              <p>Players compete throughout a fixed time window. Pairings are usually based on similar scores, and points are awarded for wins and streak bonuses. The leaderboard determines the winner at the end of the arena.</p>
+            </div>
+          </div>
+
+          <h2>Swiss</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-sparkles"></span></div>
+            <div class="wiki-info-content">
+              <h4>Balanced Rounds</h4>
+              <p>Every round pairs players with opponents who have similar scores, with no elimination. A Swiss tournament usually has a set number of rounds, and the highest score after those rounds wins.</p>
+            </div>
+          </div>
+
+          <h2>Round Robin</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-users"></span></div>
+            <div class="wiki-info-content">
+              <h4>Everyone Plays Everyone</h4>
+              <p>Each participant plays every other participant the scheduled number of times. Final rankings are determined by total points and the applicable tie-breaks.</p>
+            </div>
+          </div>
+
+          <h2>Knockout</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-shield"></span></div>
+            <div class="wiki-info-content">
+              <h4>Single-Elimination Matches</h4>
+              <p>Players compete in brackets where a loss eliminates them from the tournament, while winners advance. The final champion is the last player remaining.</p>
+            </div>
+          </div>
+
+          <h2>Team Battle</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-users"></span></div>
+            <div class="wiki-info-content">
+              <h4>Club Teams Compete Together</h4>
+              <p>Members join teams and contribute points as a group in an arena-style tournament. Individual performance adds to the team’s combined score, with the highest-ranked team winning.</p>
+            </div>
+          </div>
+
+          <h2>Daily Tournament</h2>
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-clock"></span></div>
+            <div class="wiki-info-content">
+              <h4>Time for Longer Games</h4>
+              <p>Daily tournaments use one or more daily Chess.com time controls, allowing players to make moves over a longer period. Pairings and advancement depend on the tournament format selected by the organizer.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="wiki-article" id="discord" data-article-id="discord">
+        <header class="wiki-article-header">
+          <div class="wiki-breadcrumb"><span>Community</span><span class="icon icon-chevron-right"></span><span>Discord Server</span></div>
+          <h1>Discord Server</h1>
+        </header>
+        <div class="wiki-article-body">
+          <p class="wiki-lead">Join our Discord community to chat, get support, and stay updated.</p>
+          <a href="https://discord.gg/purplechess" class="wiki-cta-button" target="_blank" rel="noopener">
+            <img src="./DiscordLogo.svg" alt="" class="icon-trophy-img"> Join the Discord Server
+          </a>
+        </div>
+      </article>
+
+      <article class="wiki-article" id="faq" data-article-id="faq">
+        <header class="wiki-article-header">
+          <div class="wiki-breadcrumb"><span>Community</span><span class="icon icon-chevron-right"></span><span>FAQ</span></div>
+          <h1>Frequently Asked Questions</h1>
+          <div class="wiki-article-meta">
+            <span><span class="icon icon-clock"></span> Last updated: <time data-field="updated">January 2026</time></span>
+          </div>
+        </header>
+        <div class="wiki-article-body">
+          <p class="wiki-lead">Answers to commonly asked questions about PurpleChess.</p>
+
+          <div class="wiki-faq-list">
+            <div class="wiki-faq-item">
+              <h3><span class="icon icon-question"></span> How do I join the actual Chess.com Club?</h3>
+              <p>Go to <code>https://www.chess.com/club/purplechess</code> and submit a request to join the club, with your full name and a brief description of your chess experience. You will be notified when your request is approved.</p>
+            </div>
+
+            <div class="wiki-faq-item">
+              <h3><span class="icon icon-question"></span> Is there an app for PurpleChess?</h3>
+              <p>Yes! Download it here:</p>
+              <button class="wiki-app-install-button" id="faqInstallPwaButton" data-install-status="faqInstallPwaStatus" type="button" aria-label="Install PurpleChess">
+                <svg class="wiki-app-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 18v3h14v-3"></path>
+                </svg>
+                <span>Install Now</span>
+              </button>
+              <p class="wiki-app-install-status" id="faqInstallPwaStatus" role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <div class="wiki-faq-item">
+              <h3><span class="icon icon-question"></span> What is the line for hacking and not hacking?</h3>
+              <p>Chess.com has a strict policy against hacking and cheating. Also check our rules on it under the rules section.</p>
+            </div>
+
+            <div class="wiki-faq-item">
+              <h3><span class="icon icon-question"></span> How do I report a hacker?</h3>
+              <p>Message an Administrator. Video evidence is required.</p>
+            </div>
+
+            <div class="wiki-faq-item">
+              <h3><span class="icon icon-question"></span> Do you have an economy?</h3>
+              <p>Yes, we have Purple Coin (PC). You can buy perks with PC to stand out in the club.</p>
+            </div>
+
+            <div class="wiki-faq-item">
+              <h3><span class="icon icon-question"></span> How can I earn PurpleCoin?</h3>
+              <p>You can earn Purple Coin by participating in tournaments and playing games. Tournament games offer more points than regular games.</p>
+            </div>
+
+            <div class="wiki-faq-item">
+              <h3><span class="icon icon-question"></span> Who are the club Administrators?</h3>
+              <p>The Club Administrators are a group of trusted members who help manage the club and enforce the rules. You can see the list of administrators on the Chess.com club page.</p>
+            </div>
+          </div>
+
+          <div class="wiki-info-box">
+            <div class="wiki-info-icon"><span class="icon icon-info"></span></div>
+            <div class="wiki-info-content">
+              <h4>Still have questions?</h4>
+              <p>Join our <a href="https://discord.gg/purplechess" target="_blank" rel="noopener">Discord Server</a> and ask our friendly community or staff!</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+    <div class="rank-modal" id="rankModal">
+    <div class="rank-modal-overlay"></div>
+    <div class="rank-modal-content" role="dialog" aria-modal="true" aria-label="Store details">
+      <button class="rank-modal-close" id="rankModalClose" aria-label="Close dialog">×</button>
+      <div class="rank-modal-body" id="rankModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('rankModal');
+    const modalBody = document.getElementById('rankModalBody');
+    const modalContent = modal.querySelector('.rank-modal-content');
+    const modalClose = document.getElementById('rankModalClose');
+    const overlay = modal.querySelector('.rank-modal-overlay');
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-rank-details]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rankId = btn.dataset.rankDetails;
+        const details = document.getElementById(`rank-details-${rankId}`);
+        if (!details) return;
+
+        modalContent.setAttribute('aria-label', 'Store details');
+        modalContent.removeAttribute('aria-labelledby');
+        modalBody.innerHTML = details.innerHTML;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    overlay.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+
+    document.querySelectorAll('.rank-buy-btn').forEach(button => {
+      const card = button.closest('.rank-card');
+      let section = '';
+
+      if (card && card.dataset.rank) {
+        section = 'store-ranks';
+      } else if (card && card.dataset.crate) {
+        section = 'store-crates';
+      } else if (card && card.dataset.tag) {
+        section = 'store-tags';
+      }
+
+      const target = `PurpleChess%20-%20Store.html${section ? `#${section}` : ''}`;
+      button.setAttribute('href', target);
+      button.setAttribute('target', '_self');
+      button.setAttribute('rel', 'noopener');
+    });
+
+    (() => {
+      const calendarGrid = document.getElementById('clubCalendarGrid');
+      const monthLabel = document.getElementById('clubCalendarMonth');
+      const monthCount = document.getElementById('clubCalendarMonthCount');
+      const status = document.getElementById('clubCalendarStatus');
+      const selectedHeading = document.getElementById('clubEventsSelectedHeading');
+      const selectedDayList = document.getElementById('clubEventsDayList');
+      const eventsFeed = document.getElementById('clubEventsFeed');
+      const refreshButton = document.getElementById('clubCalendarRefresh');
+      const previousButton = document.getElementById('clubCalendarPrevious');
+      const nextButton = document.getElementById('clubCalendarNext');
+      if (!calendarGrid || !monthLabel || !monthCount || !status || !selectedHeading ||
+          !selectedDayList || !eventsFeed || !refreshButton || !previousButton || !nextButton) return;
+
+      const monthCursor = new Date();
+      monthCursor.setDate(1);
+      let clubMatches = [];
+      let selectedDate = new Date();
+      selectedDate.setHours(0, 0, 0, 0);
+
+      function dateKey(date) {
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+      }
+
+      function matchesOnDate(key) {
+        return clubMatches.filter(match => dateKey(new Date(match.startTime * 1000)) === key);
+      }
+
+      function createEventCard(match, asLink) {
+        const element = document.createElement(asLink ? 'a' : 'button');
+        element.className = 'club-event-card';
+        const eventDate = new Date(match.startTime * 1000);
+        const main = document.createElement('span');
+        main.className = 'club-event-card-main';
+        const title = document.createElement('span');
+        title.className = 'club-event-card-title';
+        title.textContent = match.name;
+        const meta = document.createElement('span');
+        meta.className = 'club-event-card-meta';
+        meta.textContent = `${eventDate.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })} · ${eventDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}${match.opponent ? ` · vs ${match.opponent}` : ''}`;
+        main.append(title, meta);
+
+        const badge = document.createElement('span');
+        badge.className = 'club-event-status';
+        badge.textContent = match.status;
+        element.append(main, badge);
+        if (asLink && /^https:\/\/api\.chess\.com\/pub\/match\/\d+$/.test(match.id)) {
+          element.href = match.id;
+          element.target = '_blank';
+          element.rel = 'noopener';
+          element.setAttribute('aria-label', `${match.name}, ${meta.textContent}, ${match.status}. Open match on Chess.com.`);
+        } else {
+          element.type = 'button';
+          element.addEventListener('click', () => {
+            selectedDate = new Date(eventDate.getFullYear(), eventDate.getMonth(), eventDate.getDate());
+            monthCursor.setFullYear(eventDate.getFullYear(), eventDate.getMonth(), 1);
+            renderCalendar();
+            selectedHeading.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        }
+        return element;
+      }
+
+      function renderSelectedDay() {
+        const key = dateKey(selectedDate);
+        const dailyMatches = matchesOnDate(key);
+        selectedHeading.textContent = `Matches on ${selectedDate.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}`;
+        selectedDayList.replaceChildren();
+
+        if (!dailyMatches.length) {
+          const message = document.createElement('p');
+          message.className = 'club-events-empty';
+          message.textContent = clubMatches.length
+            ? 'No Chess.com team matches are listed for this date. Select a marked day or choose a match from the list below.'
+            : 'Chess.com has not published any team matches in the public club schedule yet. Check the club page or refresh later.';
+          selectedDayList.append(message);
+          return;
+        }
+
+        dailyMatches.forEach(match => selectedDayList.append(createEventCard(match, true)));
+      }
+
+      function renderFeed() {
+        eventsFeed.replaceChildren();
+        if (!clubMatches.length) {
+          const message = document.createElement('p');
+          message.className = 'club-events-empty';
+          message.textContent = 'Chess.com currently has no team matches available through its public club API. The calendar will fill in here as soon as matches are published.';
+          eventsFeed.append(message);
+          return;
+        }
+
+        const now = Date.now() / 1000;
+        const upcoming = clubMatches.filter(match => match.startTime >= now)
+          .sort((a, b) => a.startTime - b.startTime);
+        const completed = clubMatches.filter(match => match.startTime < now)
+          .sort((a, b) => b.startTime - a.startTime);
+        [...upcoming, ...completed].forEach(match => eventsFeed.append(createEventCard(match, false)));
+      }
+
+      function renderCalendar() {
+        const year = monthCursor.getFullYear();
+        const month = monthCursor.getMonth();
+        monthLabel.textContent = monthCursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+
+        const firstWeekday = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const cellCount = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+        const todayKey = dateKey(new Date());
+        const selectedKey = dateKey(selectedDate);
+        const matchesByDate = new Map();
+        let visibleMatches = 0;
+
+        clubMatches.forEach(match => {
+          const key = dateKey(new Date(match.startTime * 1000));
+          const list = matchesByDate.get(key) || [];
+          list.push(match);
+          matchesByDate.set(key, list);
+          if (key.startsWith(`${year}-${String(month + 1).padStart(2, '0')}-`)) visibleMatches += 1;
+        });
+
+        monthCount.textContent = `${visibleMatches} ${visibleMatches === 1 ? 'MATCH' : 'MATCHES'}`;
+        calendarGrid.replaceChildren();
+        for (let cellIndex = 0; cellIndex < cellCount; cellIndex += 1) {
+          const date = new Date(year, month, cellIndex - firstWeekday + 1);
+          const key = dateKey(date);
+          const dayMatches = matchesByDate.get(key) || [];
+          const day = document.createElement('button');
+          day.type = 'button';
+          day.className = 'club-calendar-day';
+          day.setAttribute('role', 'gridcell');
+          day.setAttribute('aria-pressed', String(key === selectedKey));
+          if (date.getMonth() !== month) day.classList.add('is-outside-month');
+          if (key === todayKey) day.classList.add('is-today');
+          if (key === selectedKey) day.classList.add('is-selected');
+          if (dayMatches.length) day.classList.add('has-events');
+
+          const dateLabel = document.createElement('span');
+          dateLabel.className = 'club-calendar-date';
+          dateLabel.textContent = String(date.getDate());
+          day.append(dateLabel);
+
+          if (dayMatches.length) {
+            const count = document.createElement('span');
+            count.className = 'club-calendar-event-count';
+            count.textContent = `${dayMatches.length} ${dayMatches.length === 1 ? 'match' : 'matches'}`;
+            day.append(count);
+          }
+
+          day.setAttribute('aria-label', `${date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}${dayMatches.length ? `, ${dayMatches.length} ${dayMatches.length === 1 ? 'match' : 'matches'}` : ', no matches listed'}`);
+          day.addEventListener('click', () => {
+            selectedDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+            if (date.getMonth() !== month) monthCursor.setFullYear(date.getFullYear(), date.getMonth(), 1);
+            renderCalendar();
+          });
+
+          calendarGrid.append(day);
+        }
+
+        renderSelectedDay();
+      }
+
+      function displayOpponent(url) {
+        if (typeof url !== 'string') return '';
+        const slug = url.split('/').filter(Boolean).pop();
+        return slug ? decodeURIComponent(slug).replace(/-/g, ' ') : '';
+      }
+
+      async function syncClubMatches() {
+        refreshButton.disabled = true;
+        status.removeAttribute('role');
+        status.textContent = 'Syncing club matches from Chess.com…';
+        try {
+          const response = await fetch('https://api.chess.com/pub/club/purplechess/matches', {
+            headers: { Accept: 'application/json' },
+            cache: 'no-store'
+          });
+          if (!response.ok) throw new Error(`Chess.com API returned HTTP ${response.status}.`);
+
+          const data = await response.json();
+          const matchGroups = [
+            ['registered', 'Scheduled'],
+            ['in_progress', 'In progress'],
+            ['finished', 'Completed']
+          ];
+          const matches = [];
+
+          matchGroups.forEach(([group, matchStatus]) => {
+            if (!Array.isArray(data[group])) throw new Error('Chess.com returned an invalid club matches response.');
+            data[group].forEach(match => {
+              const startTime = Number(match.start_time);
+              if (!Number.isFinite(startTime) || startTime <= 0) return;
+              matches.push({
+                id: typeof match['@id'] === 'string' ? match['@id'] : `${group}-${startTime}-${match.name || ''}`,
+                name: typeof match.name === 'string' && match.name.trim() ? match.name.trim() : 'PurpleChess team match',
+                opponent: displayOpponent(match.opponent),
+                startTime,
+                status: matchStatus
+              });
+            });
+          });
+
+          clubMatches = [...new Map(matches.map(match => [match.id, match])).values()]
+            .sort((a, b) => a.startTime - b.startTime);
+          renderCalendar();
+          renderFeed();
+          status.setAttribute('role', 'status');
+          const syncTime = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+          const scheduledCount = clubMatches.filter(match => match.status === 'Scheduled').length;
+          status.textContent = scheduledCount
+            ? `Synced ${scheduledCount} upcoming ${scheduledCount === 1 ? 'match' : 'matches'} from Chess.com at ${syncTime}.`
+            : `Synced with Chess.com at ${syncTime}; no upcoming team matches are currently published. ${clubMatches.length ? 'Available past matches are listed below.' : 'The feed will update when matches are published.'}`;
+        } catch (error) {
+          console.error('Could not sync PurpleChess club matches:', error);
+          status.setAttribute('role', 'alert');
+          status.textContent = error instanceof Error
+            ? `Could not load Chess.com club matches: ${error.message}`
+            : 'Could not load Chess.com club matches. Please try again.';
+          const message = document.createElement('p');
+          message.className = 'club-events-empty';
+          message.textContent = 'Chess.com match data is temporarily unavailable. Use “Refresh matches” to try again.';
+          eventsFeed.replaceChildren(message);
+        } finally {
+          refreshButton.disabled = false;
+        }
+      }
+
+      previousButton.addEventListener('click', () => {
+        monthCursor.setMonth(monthCursor.getMonth() - 1);
+        renderCalendar();
+      });
+      nextButton.addEventListener('click', () => {
+        monthCursor.setMonth(monthCursor.getMonth() + 1);
+        renderCalendar();
+      });
+      refreshButton.addEventListener('click', syncClubMatches);
+
+      renderCalendar();
+      syncClubMatches();
+    })();
+  </script>
+  <script>
+    (() => {
+      const menu = document.getElementById("wikiMobileMenu");
+      const sidebar = document.getElementById("wikiSidebar");
+      const overlay = document.getElementById("wikiMobileOverlay");
+      if (!menu || !sidebar || !overlay) return;
+
+      const closeMenu = () => {
+        sidebar.classList.remove("open");
+        document.body.classList.remove("wiki-menu-open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.setAttribute("aria-label", "Open navigation menu");
+        overlay.hidden = true;
+      };
+
+      menu.addEventListener("click", () => {
+        const isOpen = menu.getAttribute("aria-expanded") === "true";
+        if (isOpen) {
+          closeMenu();
+          return;
+        }
+        sidebar.classList.add("open");
+        document.body.classList.add("wiki-menu-open");
+        menu.setAttribute("aria-expanded", "true");
+        menu.setAttribute("aria-label", "Close navigation menu");
+        overlay.hidden = false;
+      });
+
+      overlay.addEventListener("click", closeMenu);
+      sidebar.addEventListener("click", (event) => {
+        if (event.target.closest(".wiki-link")) closeMenu();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+      });
+      window.matchMedia("(min-width: 901px)").addEventListener("change", (event) => {
+        if (event.matches) closeMenu();
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const installButtons = [...document.querySelectorAll(".wiki-app-install-button")];
+      if (!installButtons.length) return;
+
+      const setStatus = (button, message) => {
+        const installStatus = document.getElementById(button.dataset.installStatus);
+        if (!installStatus) return;
+        installStatus.textContent = message;
+        installStatus.hidden = false;
+      };
+      const setButtonState = (button, label, disabled) => {
+        button.setAttribute("aria-label", label);
+        button.disabled = disabled;
+      };
+      const appIsInstalled =
+        window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+      window.addEventListener("appinstalled", () => {
+        for (const button of installButtons) {
+          setButtonState(button, "PurpleChess is installed", true);
+          setStatus(button, "PurpleChess is installed and ready to open from your apps.");
+        }
+        window.purpleChessInstallPrompt = null;
+      });
+
+      if (appIsInstalled) {
+        for (const button of installButtons) {
+          setButtonState(button, "PurpleChess is already installed", true);
+          setStatus(button, "PurpleChess is already installed on this device.");
+        }
+        return;
+      }
+
+      for (const installButton of installButtons) {
+        installButton.addEventListener("click", async () => {
+          const installPrompt = window.purpleChessInstallPrompt;
+          if (!installPrompt) {
+            const isAppleMobile =
+              /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+            setStatus(
+              installButton,
+              isAppleMobile
+                ? "In Safari, tap Share, then choose Add to Home Screen."
+                : "Open your browser menu and choose Install PurpleChess or Add to Home screen."
+            );
+            return;
+          }
+
+          setButtonState(installButton, "Opening the PurpleChess installation prompt", true);
+          try {
+            await installPrompt.prompt();
+            const choice = await installPrompt.userChoice;
+            window.purpleChessInstallPrompt = null;
+            if (choice.outcome === "accepted") {
+              for (const button of installButtons) {
+                setButtonState(button, "PurpleChess installation requested", true);
+                setStatus(button, "Installation accepted. PurpleChess will be available from your apps.");
+              }
+            } else {
+              setButtonState(installButton, "Install PurpleChess", false);
+              setStatus(installButton, "Installation was canceled. You can still install it from your browser menu.");
+            }
+          } catch (error) {
+            console.error("Could not open the PurpleChess installation prompt:", error);
+            window.purpleChessInstallPrompt = null;
+            setButtonState(installButton, "Install PurpleChess", false);
+            setStatus(installButton, "The install prompt could not be opened. Try installing PurpleChess from your browser menu.");
+          }
+        });
+      }
+    })();
+  </script>
+</body></html>
