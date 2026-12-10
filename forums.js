@@ -98,7 +98,7 @@ let currentProfile = null;
 let isStaff = false;
 let isOwner = false;
 let boards = [];
-let boardCommentCounts = new Map();
+let boardPostCounts = new Map();
 let currentBoard = null;
 let currentThreads = [];
 let currentThread = null;
@@ -457,11 +457,11 @@ function renderBoardDirectory() {
                 );
             }
 
-            const count = boardCommentCounts.get(board.id) ?? 0;
+            const count = boardPostCounts.get(board.id) ?? 0;
             const countBox = makeElement("div", "text-right shrink-0 min-w-[80px]");
             countBox.append(
                 makeElement("div", "text-sm font-bold text-white font-tech", count.toLocaleString()),
-                makeElement("div", "text-[10px] text-zinc-500 uppercase tracking-widest font-tech", "Comments"),
+                makeElement("div", "text-[10px] text-zinc-500 uppercase tracking-widest font-tech", "Posts"),
             );
             link.append(iconWrap, detail, countBox);
             row.append(link);
@@ -482,12 +482,19 @@ async function loadBoards() {
     if (error) throw error;
 
     boards = data;
-    const { data: counts, error: countError } = await supabase
-        .from("forum_board_comment_counts")
-        .select("board_id, comment_count");
-    if (countError) throw countError;
-
-    boardCommentCounts = new Map(counts.map((row) => [row.board_id, Number(row.comment_count)]));
+    const countResults = await Promise.all(
+        boards.map((board) =>
+            supabase
+                .from("forum_threads")
+                .select("id", { count: "exact", head: true })
+                .eq("board_id", board.id),
+        ),
+    );
+    boardPostCounts = new Map();
+    countResults.forEach(({ count, error }, index) => {
+        if (error) throw error;
+        boardPostCounts.set(boards[index].id, count ?? 0);
+    });
     renderBoardDirectory();
 }
 
