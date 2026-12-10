@@ -186,15 +186,20 @@
                             <a href="forums.html" class="text-zinc-400 hover:text-white">Forums</a>
                             <span class="text-zinc-600">/</span>
                             <a id="board-category-link" href="forums.html" class="text-zinc-400 hover:text-primary"></a>
+                            <span id="board-breadcrumb-board-separator" class="hidden text-zinc-600">/</span>
+                            <a id="board-breadcrumb-board" href="forums.html" class="hidden max-w-md truncate text-zinc-400 hover:text-primary"></a>
                             <span id="board-breadcrumb-thread-separator" class="hidden text-zinc-600">/</span>
                             <span id="board-breadcrumb-thread" class="hidden max-w-md truncate text-primary"></span>
                         </nav>
-                        <div class="mt-4 flex items-center gap-3">
-                            <span id="board-icon" class="material-symbols-outlined text-3xl text-primary"></span>
-                            <div>
-                                <p id="board-heading" class="text-[10px] text-zinc-400 font-tech uppercase tracking-widest"></p>
-                                <h2 id="board-title" class="text-xl font-bold text-white font-minecraft uppercase italic tracking-tighter"></h2>
+                        <div class="mt-4 flex items-center justify-between gap-3">
+                            <div class="flex min-w-0 items-center gap-3">
+                                <span id="board-icon" class="material-symbols-outlined text-3xl text-primary"></span>
+                                <div class="min-w-0">
+                                    <p id="board-heading" class="text-[10px] text-zinc-400 font-tech uppercase tracking-widest"></p>
+                                    <h2 id="board-title" class="text-xl font-bold text-white font-minecraft uppercase italic tracking-tighter"></h2>
+                                </div>
                             </div>
+                            <button id="board-create-post-link" type="button" class="hidden shrink-0 rounded-lg bg-primary px-4 py-2 text-center text-[10px] font-bold uppercase tracking-widest text-on-primary font-tech hover:brightness-110">New Post</button>
                         </div>
                         <p id="board-access-note" class="mt-3 text-xs text-zinc-400 font-tech"></p>
                         <button id="delete-board-button" type="button" class="hidden mt-3 inline-flex items-center gap-1.5 rounded-lg border border-red-500/25 bg-red-500/[0.06] px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-red-300 transition-colors hover:border-red-400/50 hover:bg-red-500/15 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/60">
@@ -202,15 +207,8 @@
                             <span>Delete forum</span>
                         </button>
                     </div>
-                    <p id="board-view-status" class="px-6 pt-4 text-xs text-zinc-400 font-tech" role="status" aria-live="polite"></p>
-                    <div class="flex flex-col gap-3 border-b border-white/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6">
-                        <div>
-                            <h3 id="board-posts-heading" class="text-sm font-bold text-white font-tech uppercase tracking-widest">Posts</h3>
-                            <p id="board-posts-description" class="mt-1 text-xs text-zinc-400 font-tech">Choose a post to read it and join the conversation.</p>
-                        </div>
-                        <button id="board-create-post-link" type="button" class="hidden shrink-0 rounded-lg bg-primary px-4 py-2 text-center text-[10px] font-bold uppercase tracking-widest text-on-primary font-tech hover:brightness-110">New Post</button>
-                    </div>
-                    <div id="board-thread-list" class="space-y-3 bg-zinc-950/30 p-4 md:p-5" aria-live="polite"></div>
+                    <p id="board-view-status" class="empty:hidden px-6 pt-4 text-xs text-zinc-400 font-tech" role="status" aria-live="polite"></p>
+                    <div id="board-thread-list" class="divide-y divide-white/5 bg-zinc-950/30 px-3 py-1 md:px-4" aria-live="polite"></div>
                     <form id="create-thread-form" class="hidden p-5 md:p-6 border-t border-white/10 space-y-4">
                         <h3 id="create-thread-heading" class="text-sm font-bold text-white font-tech uppercase tracking-widest">Create a post</h3>
                         <label class="block text-xs text-zinc-300 font-tech">
