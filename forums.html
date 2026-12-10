@@ -208,7 +208,7 @@
                         </button>
                     </div>
                     <p id="board-view-status" class="empty:hidden px-6 pt-4 text-xs text-zinc-400 font-tech" role="status" aria-live="polite"></p>
-                    <div id="board-thread-list" class="divide-y divide-white/5 bg-zinc-950/30 px-3 py-1 md:px-4" aria-live="polite"></div>
+                    <div id="board-thread-list" class="divide-y divide-white/5 overflow-hidden bg-zinc-950/30" aria-live="polite"></div>
                     <form id="create-thread-form" class="hidden p-5 md:p-6 border-t border-white/10 space-y-4">
                         <h3 id="create-thread-heading" class="text-sm font-bold text-white font-tech uppercase tracking-widest">Create a post</h3>
                         <label class="block text-xs text-zinc-300 font-tech">
@@ -242,15 +242,18 @@
                         </div>
                     </form>
                     <section id="thread-view" class="hidden">
-                        <div class="border-t border-white/10 p-5 md:p-6">
+                        <div class="px-5 pt-5 md:px-6 md:pt-6">
                             <a id="back-to-board" href="#" class="text-xs text-primary font-tech uppercase tracking-widest hover:text-white">← Back to forums</a>
-                            <button id="delete-thread-button" type="button" class="hidden ml-3 inline-flex items-center gap-1.5 rounded-lg border border-red-500/25 bg-red-500/[0.06] px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-red-300 transition-colors hover:border-red-400/50 hover:bg-red-500/15 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/60">
-                                <span class="material-symbols-outlined text-sm leading-none" aria-hidden="true">delete</span>
-                                <span>Delete post</span>
-                            </button>
-                            <h3 id="thread-view-title" class="mt-4 text-xl font-bold text-white font-tech break-words"></h3>
+                        </div>
+                        <div class="m-4 rounded-xl border border-primary/40 p-5 md:m-6 md:p-6">
+                            <div class="mt-2 flex items-center justify-between gap-3">
+                                <p id="thread-view-author" class="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500 font-tech"></p>
+                                <button id="delete-thread-button" type="button" aria-label="Delete post" title="Delete post" class="hidden inline-flex h-9 w-9 items-center justify-center rounded-lg text-red-400 transition-colors hover:bg-red-500/10 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/60">
+                                    <span class="material-symbols-outlined text-xl leading-none" aria-hidden="true">delete</span>
+                                </button>
+                            </div>
+                            <h3 id="thread-view-title" class="mt-2 text-xl font-bold text-white font-tech break-words"></h3>
                             <p id="thread-view-subtitle" class="mt-2 text-sm font-semibold text-primary font-tech break-words"></p>
-                            <p id="thread-view-author" class="mt-2 text-xs text-zinc-500 font-tech"></p>
                             <p id="thread-view-body" class="mt-4 whitespace-pre-wrap break-words text-sm leading-relaxed text-zinc-200"></p>
                         </div>
                         <div class="border-t border-white/10 p-5 md:p-6">
@@ -626,7 +629,7 @@
                         Posts</h2>
                         <span class="material-symbols-outlined text-zinc-500 text-sm">schedule</span>
                     </div>
-                    <div id="recent-thread-list" class="flex flex-col gap-1 p-2" aria-live="polite">
+                    <div id="recent-thread-list" class="flex flex-col p-1" aria-live="polite">
                         <p class="p-3 text-xs text-zinc-400 font-tech">Loading recent posts...</p>
                     </div>
                 </div>
@@ -785,7 +788,7 @@
         </div>
     </div>
 
-    <script type="module" src="./forums.js?v=forum-post-labels-2"></script>
+    <script type="module" src="./forums.js?v=forum-comment-count-2"></script>
 </body>
 
 </html>
