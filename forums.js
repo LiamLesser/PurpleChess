@@ -186,10 +186,13 @@ function appendAuthorName(parent, record, className = "") {
     parent.append(author);
 }
 
-function makeDeleteButton(label, onClick) {
+function makeDeleteButton(label, onClick, { solid = false } = {}) {
+    const colorClasses = solid
+        ? "border-red-500/40 bg-red-950 hover:border-red-400/60 hover:bg-red-900"
+        : "border-red-500/25 bg-red-500/[0.06] hover:border-red-400/50 hover:bg-red-500/15";
     const button = makeElement(
         "button",
-        "inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-red-500/25 bg-red-500/[0.06] px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-red-300 transition-colors hover:border-red-400/50 hover:bg-red-500/15 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/60",
+        `inline-flex shrink-0 items-center gap-1.5 rounded-lg border ${colorClasses} px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-red-300 transition-colors hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/60`,
     );
     button.type = "button";
     button.setAttribute("aria-label", label);
@@ -499,48 +502,40 @@ function renderRecentThreads(threads) {
 
     for (const thread of threads) {
         const board = thread.forum_boards;
-        const button = makeElement(
+        const link = makeElement(
             "a",
-            "group flex items-start gap-3 rounded-xl border border-transparent px-3 py-3 transition-colors hover:border-white/10 hover:bg-white/[0.045]",
+            "group flex min-w-0 items-center gap-3 rounded-none border-b border-white/5 odd:bg-white/[0.02] even:bg-white/[0.08] px-3 py-2 transition-colors first:rounded-t-none last:rounded-b-3xl last:border-b-0 hover:bg-white/[0.12]",
         );
-        button.href = forumUrl(board.slug, thread.id);
-        const iconWrap = makeElement(
-            "span",
-            "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/15 bg-primary/[0.08] text-primary",
-        );
-        const icon = makeElement("span", "material-symbols-outlined text-xl", "forum");
-        icon.setAttribute("aria-hidden", "true");
-        iconWrap.append(icon);
-
+        link.href = forumUrl(board.slug, thread.id);
+        link.setAttribute("aria-label", `Open ${thread.title} in ${board.name}`);
         const detail = makeElement("span", "min-w-0 flex-1");
+        const title = makeElement("span", "block truncate text-sm font-semibold text-zinc-200 transition-colors group-hover:text-white font-tech", thread.title);
+        title.title = `${board.name} · ${thread.title}`;
         detail.append(
-            makeElement("span", "block truncate text-[9px] font-bold uppercase tracking-[0.16em] text-primary/80 font-tech", board.name),
-            makeElement("span", "mt-1 block line-clamp-2 text-sm font-bold leading-snug text-white transition-colors group-hover:text-primary font-tech", thread.title),
+            title,
+            makeElement("span", "block truncate text-[10px] leading-tight text-zinc-500 font-tech", `by ${usernameFor(thread)}`),
         );
-        if (thread.subtitle) {
-            detail.append(makeElement("span", "mt-1 block line-clamp-2 text-xs leading-relaxed text-zinc-400 font-tech", thread.subtitle));
-        }
-
-        const meta = makeElement("span", "mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-zinc-500 font-tech");
-        const author = makeElement("span", "truncate");
-        appendAuthorName(author, thread);
-        meta.append(
-            author,
-            makeElement("span", "whitespace-nowrap", `${recentThreadCommentCounts.get(thread.id) ?? 0} comments`),
-            makeElement("time", "whitespace-nowrap", formattedDate(thread.created_at)),
-        );
-        detail.append(meta);
-        button.append(iconWrap, detail);
-        elements.recentThreadList.append(button);
+        const meta = makeElement("span", "flex shrink-0 items-center gap-3 text-xs text-zinc-400 font-tech");
+        const time = makeElement("time", "whitespace-nowrap", relativeDate(thread.created_at));
+        time.dateTime = thread.created_at;
+        time.title = formattedDate(thread.created_at);
+        const commentCount = makeElement("span", "inline-flex min-w-8 items-center justify-end gap-1 whitespace-nowrap");
+        commentCount.append(makeElement("span", "", (recentThreadCommentCounts.get(thread.id) ?? 0).toLocaleString()));
+        const commentIcon = makeElement("span", "material-symbols-outlined text-sm leading-none text-zinc-400", "mode_comment");
+        commentIcon.setAttribute("aria-hidden", "true");
+        commentCount.append(commentIcon);
+        meta.append(time, commentCount);
+        link.append(detail, meta);
+        elements.recentThreadList.append(link);
     }
 }
 
 async function loadRecentThreads() {
     const { data, error } = await supabase
         .from("forum_threads")
-        .select("id, title, subtitle, created_at, forum_profiles(username, chess_username, avatar_url, is_staff, is_owner), forum_boards!inner(name, slug)")
+        .select("id, title, created_at, forum_profiles(username, chess_username), forum_boards!inner(name, slug)")
         .order("created_at", { ascending: false })
-        .limit(5);
+        .limit(4);
     if (error) throw error;
 
     recentThreadCommentCounts = new Map();
@@ -599,7 +594,7 @@ function renderBoardThreads() {
     }
 
     for (const thread of visibleThreads) {
-        const row = makeElement("article", "group flex min-w-0 items-center gap-3 px-2 py-2 transition-colors hover:bg-white/[0.04]");
+        const row = makeElement("article", "group flex min-w-0 items-center gap-3 rounded-none odd:bg-white/[0.02] even:bg-white/[0.08] px-2 py-2 transition-colors first:rounded-t-none last:rounded-b-3xl hover:bg-white/[0.12]");
         const link = makeElement(
             "a",
             "flex min-w-0 flex-1 items-center gap-3 rounded-sm px-2 py-1 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary",
@@ -622,16 +617,20 @@ function renderBoardThreads() {
         row.append(link);
         if (isStaff) {
             const actions = makeElement("div", "ml-2 flex shrink-0 items-center");
-            actions.append(makeDeleteButton("Delete this post", () => deleteThread(thread)));
+            actions.append(makeDeleteButton("Delete this post", () => deleteThread(thread), { solid: true }));
             row.append(actions);
         }
         elements.boardThreadList.append(row);
     }
 }
 
+function commentCountLabel(count) {
+    return `${count.toLocaleString()} ${count === 1 ? "comment" : "comments"}`;
+}
+
 function renderComments(comments) {
     elements.commentList.replaceChildren();
-    elements.threadCommentCount.textContent = `${comments.length.toLocaleString()} comments`;
+    elements.threadCommentCount.textContent = commentCountLabel(comments.length);
     if (!comments.length) {
         elements.commentList.append(
             makeElement("p", "text-sm text-zinc-400 font-tech", "Nothing here! Be the first to say it!"),
@@ -641,39 +640,45 @@ function renderComments(comments) {
 
     for (const comment of comments) {
         const item = makeElement("article", "rounded-xl border border-white/5 bg-white/[0.03] p-4");
-        const meta = makeElement("div", "mb-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] uppercase tracking-widest text-zinc-500 font-tech");
-        appendAuthorName(meta, comment, "text-zinc-300");
-        meta.append(makeElement("time", "", formattedDate(comment.created_at)));
+        const meta = makeElement("div", "mb-2 flex min-w-0 items-center justify-between gap-3");
+        const authorMeta = makeElement("div", "flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-widest text-zinc-500 font-tech");
+        appendAuthorName(authorMeta, comment, "text-zinc-300");
+        authorMeta.append(makeElement("time", "whitespace-nowrap", formattedDate(comment.created_at)));
+        meta.append(authorMeta);
+        if (isStaff) {
+            const deleteButton = makeElement(
+                "button",
+                "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-red-400 transition-colors hover:bg-red-500/10 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/60",
+            );
+            deleteButton.type = "button";
+            deleteButton.setAttribute("aria-label", "Delete this comment");
+            deleteButton.title = "Delete this comment";
+            const deleteIcon = makeElement("span", "material-symbols-outlined text-xl leading-none", "delete");
+            deleteIcon.setAttribute("aria-hidden", "true");
+            deleteButton.append(deleteIcon);
+            deleteButton.addEventListener("click", () => deleteComment(comment));
+            meta.append(deleteButton);
+        }
         item.append(
             meta,
             makeElement("p", "text-sm text-zinc-200 font-tech whitespace-pre-wrap break-words", comment.body),
         );
-        if (isStaff) {
-            item.append(makeDeleteButton("Delete this comment", () => deleteComment(comment)));
-        }
         elements.commentList.append(item);
     }
 }
 
 async function loadComments(threadId) {
-    const { data, error } = await supabase
+    const { data, error, count } = await supabase
         .from("forum_comments")
-        .select("id, body, created_at, forum_profiles(username, chess_username, avatar_url, is_staff, is_owner)")
+        .select("id, body, created_at, forum_profiles(username, chess_username, avatar_url, is_staff, is_owner)", { count: "exact" })
         .eq("thread_id", threadId)
         .order("created_at", { ascending: true })
         .limit(500);
     if (error) throw error;
 
-    const { count, error: countError } = await supabase
-        .from("forum_thread_comment_counts")
-        .select("comment_count")
-        .eq("thread_id", threadId)
-        .maybeSingle();
-    if (countError) throw countError;
-
     if (currentThread?.id === threadId) {
         renderComments(data);
-        elements.threadCommentCount.textContent = `${Number(count?.comment_count ?? 0).toLocaleString()} comments`;
+        elements.threadCommentCount.textContent = commentCountLabel(Number(count ?? data.length));
     }
 }
 
