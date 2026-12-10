@@ -41,6 +41,8 @@ const elements = {
     boardDirectoryTitle: document.getElementById("board-directory-title"),
     boardDirectoryDescription: document.getElementById("board-directory-description"),
     boardCategoryLink: document.getElementById("board-category-link"),
+    boardBreadcrumbBoardSeparator: document.getElementById("board-breadcrumb-board-separator"),
+    boardBreadcrumbBoard: document.getElementById("board-breadcrumb-board"),
     boardBreadcrumbThreadSeparator: document.getElementById("board-breadcrumb-thread-separator"),
     boardBreadcrumbThread: document.getElementById("board-breadcrumb-thread"),
     boardView: document.getElementById("board-view"),
@@ -50,8 +52,6 @@ const elements = {
     deleteBoardButton: document.getElementById("delete-board-button"),
     boardAccessNote: document.getElementById("board-access-note"),
     boardViewStatus: document.getElementById("board-view-status"),
-    boardPostsHeading: document.getElementById("board-posts-heading"),
-    boardPostsDescription: document.getElementById("board-posts-description"),
     boardCreatePostLink: document.getElementById("board-create-post-link"),
     boardThreadList: document.getElementById("board-thread-list"),
     createThreadForm: document.getElementById("create-thread-form"),
@@ -206,6 +206,26 @@ function formattedDate(value) {
         dateStyle: "medium",
         timeStyle: "short",
     });
+}
+
+function relativeDate(value) {
+    const elapsedMinutes = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 60_000));
+    if (elapsedMinutes < 1) return "Just now";
+    if (elapsedMinutes < 60) return `${elapsedMinutes} min ago`;
+
+    const elapsedHours = Math.floor(elapsedMinutes / 60);
+    if (elapsedHours < 24) return `${elapsedHours} hr${elapsedHours === 1 ? "" : "s"} ago`;
+
+    const elapsedDays = Math.floor(elapsedHours / 24);
+    if (elapsedDays < 7) return `${elapsedDays} day${elapsedDays === 1 ? "" : "s"} ago`;
+
+    const elapsedWeeks = Math.floor(elapsedDays / 7);
+    if (elapsedWeeks < 5) return `${elapsedWeeks} wk${elapsedWeeks === 1 ? "" : "s"} ago`;
+
+    const elapsedMonths = Math.floor(elapsedDays / 30);
+    if (elapsedMonths < 12) return `${elapsedMonths} mo ago`;
+    const elapsedYears = Math.floor(elapsedDays / 365);
+    return `${elapsedYears} yr${elapsedYears === 1 ? "" : "s"} ago`;
 }
 
 function forumUrl(boardSlug, threadId) {
@@ -387,15 +407,15 @@ function renderBoardDirectory() {
 
     for (const list of Object.values(boardLists)) list.replaceChildren();
 
-    const filteredBoards = boards.filter((board) =>
-        (!category || board.heading === category)
-        && `${board.name} ${board.description} ${headings[board.heading]}`
-            .toLocaleLowerCase().includes(searchTerm),
-    );
-
     for (const [heading, list] of Object.entries(boardLists)) {
-        const headingBoards = filteredBoards.filter((board) => board.heading === heading);
-        if (!headingBoards.length) {
+        const headingBoards = boards.filter((board) => board.heading === heading);
+        const filteredBoards = headingBoards.filter((board) =>
+            (!category || board.heading === category)
+            && `${board.name} ${board.description} ${headings[board.heading]}`
+                .toLocaleLowerCase().includes(searchTerm),
+        );
+        if (!filteredBoards.length) {
+            if (category && category !== heading) continue;
             list.append(
                 makeElement(
                     "p",
@@ -406,7 +426,7 @@ function renderBoardDirectory() {
             continue;
         }
 
-        for (const board of headingBoards) {
+        for (const board of filteredBoards) {
             const row = makeElement(
                 "div",
                 "forum-row flex items-center gap-4 p-5 md:px-6 border-b border-white/5 hover:bg-white/5 group transition-colors",
@@ -458,12 +478,12 @@ async function loadBoards() {
         .order("name");
     if (error) throw error;
 
+    boards = data;
     const { data: counts, error: countError } = await supabase
         .from("forum_board_comment_counts")
         .select("board_id, comment_count");
     if (countError) throw countError;
 
-    boards = data;
     boardCommentCounts = new Map(counts.map((row) => [row.board_id, Number(row.comment_count)]));
     renderBoardDirectory();
 }
@@ -579,37 +599,29 @@ function renderBoardThreads() {
     }
 
     for (const thread of visibleThreads) {
-        const row = makeElement(
-            "article",
-            "group flex items-center gap-3 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-zinc-800/80 via-zinc-900/90 to-zinc-950/90 shadow-lg shadow-black/20 transition-colors hover:border-primary/35 hover:from-zinc-800 hover:to-zinc-900",
-        );
-        const accent = makeElement(
-            "span",
-            "my-4 ml-3 w-1 shrink-0 self-stretch rounded-full bg-primary/55 transition-colors group-hover:bg-primary",
-        );
-        accent.setAttribute("aria-hidden", "true");
+        const row = makeElement("article", "group flex min-w-0 items-center gap-3 px-2 py-2 transition-colors hover:bg-white/[0.04]");
         const link = makeElement(
             "a",
-            "block min-w-0 flex-grow rounded-lg px-3 py-4 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary md:px-4",
+            "flex min-w-0 flex-1 items-center gap-3 rounded-sm px-2 py-1 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary",
         );
         link.href = forumUrl(currentBoard.slug, thread.id);
         link.setAttribute("aria-label", `Open post: ${thread.title}`);
-        link.append(
-            makeElement("h3", "text-base font-bold text-white font-tech break-words transition-colors group-hover:text-primary md:text-lg", thread.title),
-        );
-        if (thread.subtitle) {
-            link.append(makeElement("p", "mt-2 text-sm text-zinc-300 font-tech break-words leading-relaxed", thread.subtitle));
-        }
-        const meta = makeElement("div", "mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-widest text-zinc-400 font-tech");
-        appendAuthorName(meta, thread);
-        meta.append(
-            makeElement("time", "", formattedDate(thread.created_at)),
-            makeElement("span", "text-primary", `${threadCountFor(thread.id).toLocaleString()} comments`),
-        );
+        link.append(makeElement("span", "min-w-0 flex-1 truncate text-sm font-semibold text-zinc-200 transition-colors group-hover:text-white font-tech", thread.title));
+        const meta = makeElement("span", "flex shrink-0 items-center gap-2 text-xs text-zinc-400 font-tech sm:gap-4");
+        const time = makeElement("time", "whitespace-nowrap", relativeDate(thread.created_at));
+        time.dateTime = thread.created_at;
+        time.title = formattedDate(thread.created_at);
+        meta.append(time);
+        const commentCount = makeElement("span", "inline-flex min-w-8 items-center justify-end gap-1 whitespace-nowrap");
+        commentCount.append(makeElement("span", "", threadCountFor(thread.id).toLocaleString()));
+        const commentIcon = makeElement("span", "material-symbols-outlined text-sm leading-none text-zinc-400", "mode_comment");
+        commentIcon.setAttribute("aria-hidden", "true");
+        commentCount.append(commentIcon);
+        meta.append(commentCount);
         link.append(meta);
-        row.append(accent, link);
+        row.append(link);
         if (isStaff) {
-            const actions = makeElement("div", "my-3 mr-3 flex shrink-0 items-center self-center");
+            const actions = makeElement("div", "ml-2 flex shrink-0 items-center");
             actions.append(makeDeleteButton("Delete this post", () => deleteThread(thread)));
             row.append(actions);
         }
@@ -669,12 +681,18 @@ async function loadBoardThreadCounts(threads) {
     threadCommentCounts = new Map();
     if (!threads.length) return;
 
-    const { data, error } = await supabase
-        .from("forum_thread_comment_counts")
-        .select("thread_id, comment_count")
-        .in("thread_id", threads.map((thread) => thread.id));
-    if (error) throw error;
-    threadCommentCounts = new Map(data.map((row) => [row.thread_id, Number(row.comment_count)]));
+    const batchSize = 500;
+    for (let offset = 0; offset < threads.length; offset += batchSize) {
+        const batch = threads.slice(offset, offset + batchSize);
+        const { data, error } = await supabase
+            .from("forum_thread_comment_counts")
+            .select("thread_id, comment_count")
+            .in("thread_id", batch.map((thread) => thread.id));
+        if (error) throw error;
+        for (const row of data) {
+            threadCommentCounts.set(row.thread_id, Number(row.comment_count));
+        }
+    }
 }
 
 function renderBoardRoute() {
@@ -689,6 +707,10 @@ function renderBoardRoute() {
     elements.threadView.classList.toggle("hidden", !threadId);
     elements.boardThreadList.classList.toggle("hidden", Boolean(threadId));
     elements.createThreadForm.classList.add("hidden");
+    elements.boardBreadcrumbBoardSeparator.classList.toggle("hidden", !currentBoard);
+    elements.boardBreadcrumbBoard.classList.toggle("hidden", !currentBoard);
+    elements.boardBreadcrumbThreadSeparator.classList.add("hidden");
+    elements.boardBreadcrumbThread.classList.add("hidden");
 
     if (!boardSlug) return;
     if (!currentBoard) {
@@ -706,12 +728,12 @@ function renderBoardRoute() {
     elements.boardIcon.textContent = currentBoard.icon;
     elements.boardHeading.textContent = headings[currentBoard.heading];
     elements.boardTitle.textContent = currentBoard.name;
-    elements.boardPostsHeading.textContent = "Posts";
-    elements.boardPostsDescription.textContent = "Choose a post to read it and join the conversation.";
     elements.boardCreatePostLink.textContent = "New Post";
     elements.boardCreatePostLink.classList.toggle("hidden", Boolean(threadId) || !(isStaff || isOwner));
     elements.boardCategoryLink.textContent = headings[currentBoard.heading];
     elements.boardCategoryLink.href = categoryUrl(currentBoard.heading);
+    elements.boardBreadcrumbBoard.textContent = currentBoard.name;
+    elements.boardBreadcrumbBoard.href = forumUrl(currentBoard.slug);
     elements.boardBreadcrumbThreadSeparator.classList.toggle("hidden", !threadId);
     elements.boardBreadcrumbThread.classList.toggle("hidden", !threadId);
     elements.boardBreadcrumbThread.textContent = threadId ? "Post" : "";
@@ -786,16 +808,22 @@ async function loadBoardPage() {
     elements.boardThreadList.replaceChildren(
         makeElement("p", "p-6 text-sm text-zinc-400 font-tech", "Loading posts..."),
     );
-    const { data, error } = await supabase
-        .from("forum_threads")
-        .select("id, title, subtitle, body, user_id, created_at, forum_profiles(username, chess_username, avatar_url, is_staff, is_owner)")
-        .eq("board_id", currentBoard.id)
-        .order("created_at", { ascending: false })
-        .limit(100);
-    if (error) throw error;
-
-    currentThreads = data;
-    await loadBoardThreadCounts(data);
+    const threads = [];
+    const pageSize = 1000;
+    for (let offset = 0; ; offset += pageSize) {
+        const { data, error } = await supabase
+            .from("forum_threads")
+            .select("id, title, subtitle, body, user_id, created_at, forum_profiles(username, chess_username, avatar_url, is_staff, is_owner)")
+            .eq("board_id", currentBoard.id)
+            .order("created_at", { ascending: false })
+            .order("id", { ascending: false })
+            .range(offset, offset + pageSize - 1);
+        if (error) throw error;
+        threads.push(...data);
+        if (data.length < pageSize) break;
+    }
+    currentThreads = threads;
+    await loadBoardThreadCounts(currentThreads);
     renderBoardThreads();
 }
 
